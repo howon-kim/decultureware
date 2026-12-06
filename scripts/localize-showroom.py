@@ -9,10 +9,12 @@ from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 
 from site_common import CONTENT_DIR, PUBLIC_DIR, load_apps, read_json, relative
 
-APPS = [app['slug'] for app in load_apps()]
-SHOWROOM = [Path('index.html'), *(Path('apps', slug + '.html') for slug in APPS)]
+APPS = load_apps()
+LOCALIZED_STORE_URLS = {app['url']: app['localized_urls'] for app in APPS if 'localized_urls' in app}
+SHOWROOM = [Path('index.html'), *(Path('apps', app['slug'] + '.html') for app in APPS)]
 FEEDBACK = Path('bananacal/contact.html')
-SUPPORT = [Path(slug, name + '.html') for slug in APPS for name in ('contact', 'privacy', 'terms')]
+SUPPORT = [Path(app['slug'], name + '.html') for app in APPS if 'support_links' not in app
+           for name in ('contact', 'privacy', 'terms')]
 PAGES = SHOWROOM + SUPPORT
 EDITIONS = {'en': set(PAGES), 'ko': set(SHOWROOM + [FEEDBACK]), 'ja': set(PAGES)}
 LANGUAGE_NAMES = {'en': 'EN', 'ko': '한국어', 'ja': '日本語'}
@@ -84,6 +86,9 @@ class LocalizedHTML(HTMLParser):
         self.output = []
 
     def url(self, value):
+        localized = LOCALIZED_STORE_URLS.get(value, {}).get(self.lang)
+        if localized:
+            return localized
         url = urlsplit(value)
         if self.lang == 'ja' and url.scheme == 'mailto' and url.query:
             query = [(key, self.catalog.get(val, val) if key == 'subject' else val)

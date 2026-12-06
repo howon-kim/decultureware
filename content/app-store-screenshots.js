@@ -1,4 +1,12 @@
 window.appStoreScreenshots = {
+  "bananabook": {
+    "iphone": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/91/27/d9/9127d9a8-0ab2-360b-a254-2d29eb3d53de/01-Card-File.png/460x1022bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/46/34/1b/46341b5e-3f06-735d-fb02-4f6b1a0a7ae7/02-Card-Details.png/460x1022bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/18/09/b7/1809b72d-f494-cbab-1892-5d43b36fa1ea/03-Search.png/460x1022bb.webp",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/42/34/1d4234f7-6222-f986-431a-230042094ea2/04-Add-Card.png/460x1022bb.webp"
+    ]
+  },
   "baytransit": {
     "iphone": [
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d0/89/e0/d089e04e-ef84-c2ae-e786-6ecfc38d2d0f/Simulator_Screenshot_-_iPhone_17_Pro_Max_-_2026-03-22_at_16.17.59.png/320x480bb.jpg",

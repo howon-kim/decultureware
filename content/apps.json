@@ -1,5 +1,29 @@
 [
   {
+    "slug": "bananabook",
+    "name": "BananaBook",
+    "platform": "mobile",
+    "category": "Business cards",
+    "tagline": "Your business cards, always at hand.",
+    "description": "Photograph both sides of a business card and let your iPhone fill in the contact details. Flip through your cards, search by name, company, or note, and turn on iCloud sync when you need it.",
+    "features": [
+      "Scan both sides with on-device text recognition",
+      "Find cards by name, company, or note",
+      "Share a vCard and sync with iCloud"
+    ],
+    "color": "#efe2bc",
+    "id": 6836919105,
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/eb/73/5ceb73d3-1da6-66a3-244a-d8ac40256d5c/Placeholder.mill/400x400Icon.ApSiOS01-75.webp",
+    "url": "https://apps.apple.com/us/app/id6836919105",
+    "localized_urls": {
+      "ko": "https://apps.apple.com/kr/app/bananabook/id6836919105"
+    },
+    "support_links": {
+      "Contact & support ↗": "apps/bananabook/contact.html",
+      "Privacy policy ↗": "apps/bananabook/privacy.html"
+    }
+  },
+  {
     "slug": "bananacal",
     "name": "BananaCal",
     "platform": "mac",
