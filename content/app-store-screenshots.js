@@ -1,10 +1,10 @@
 window.appStoreScreenshots = {
-  "bananabook": {
+  "bananacard": {
     "iphone": [
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/91/27/d9/9127d9a8-0ab2-360b-a254-2d29eb3d53de/01-Card-File.png/460x1022bb.webp",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/46/34/1b/46341b5e-3f06-735d-fb02-4f6b1a0a7ae7/02-Card-Details.png/460x1022bb.webp",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/18/09/b7/1809b72d-f494-cbab-1892-5d43b36fa1ea/03-Search.png/460x1022bb.webp",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1d/42/34/1d4234f7-6222-f986-431a-230042094ea2/04-Add-Card.png/460x1022bb.webp"
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/69/b2/40/69b240d4-1022-3821-4fd4-e026cf3b27f9/en-1320x2868-1-tray.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/71/a6/1f/71a61f19-ef9d-7ff8-421a-9f031f6e62b9/en-1320x2868-2-detail.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f1/bf/2d/f1bf2d18-4e77-3c40-a821-77b68086faef/en-1320x2868-3-find.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/45/5f/14/455f14f1-938b-4f86-9dc7-c2a52c50d622/en-1320x2868-4-add.png/320x480bb.jpg"
     ]
   },
   "baytransit": {

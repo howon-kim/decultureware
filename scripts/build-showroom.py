@@ -74,7 +74,7 @@ def build():
     <div class="empty-apps" hidden><p>No apps match these filters.</p><button type="button" data-clear-filters>Clear filters</button></div>
     <div class="app-grid">{cards}</div>
   </section>
-  <section class="banana-series wrap"><div><p class="eyebrow">THE BANANA SERIES</p><h2>Good company<br>for every day.</h2></div><div><p>Tools for your schedule, screenshots, terminal sessions, and business cards.</p><div class="series-links"><a href="apps/bananabook.html">BananaBook ↗</a><a href="apps/bananacal.html">BananaCal ↗</a><a href="apps/bananasnap.html">BananaSnap ↗</a><a href="apps/bananashell.html">bananaShell ↗</a></div></div><span class="series-decoration" aria-hidden="true">( b. )</span></section>
+  <section class="banana-series wrap"><div><p class="eyebrow">THE BANANA SERIES</p><h2>Good company<br>for every day.</h2></div><div><p>Tools for your schedule, screenshots, terminal sessions, and business cards.</p><div class="series-links"><a href="apps/bananacard.html">BananaCard ↗</a><a href="apps/bananacal.html">BananaCal ↗</a><a href="apps/bananasnap.html">BananaSnap ↗</a><a href="apps/bananashell.html">bananaShell ↗</a></div></div><span class="series-decoration" aria-hidden="true">( b. )</span></section>
   <section class="studio wrap" id="studio"><p class="eyebrow">A NOTE FROM THE STUDIO</p><div><h2>Software that fits<br>into your day.</h2><p>Design Culture Software is an independent collection of apps for everyday life. A clearer calendar. An easier commute. A new way to see where you’ve been.</p><p>Small, focused tools, made with care.</p><a class="text-link" href="mailto:feedback@decultureware.com">Have a thought? Say hello ↗</a></div></section>
 </main>'''
  (PUBLIC_DIR/'apps').mkdir(parents=True,exist_ok=True)

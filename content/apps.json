@@ -1,7 +1,7 @@
 [
   {
-    "slug": "bananabook",
-    "name": "BananaBook",
+    "slug": "bananacard",
+    "name": "BananaCard",
     "platform": "mobile",
     "category": "Business cards",
     "tagline": "Your business cards, always at hand.",
@@ -13,10 +13,10 @@
     ],
     "color": "#efe2bc",
     "id": 6836919105,
-    "icon": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/eb/73/5ceb73d3-1da6-66a3-244a-d8ac40256d5c/Placeholder.mill/400x400Icon.ApSiOS01-75.webp",
+    "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/26/e7/d3/26e7d38f-1648-ce11-903f-c2c5c9bb0746/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.png",
     "url": "https://apps.apple.com/us/app/id6836919105",
     "localized_urls": {
-      "ko": "https://apps.apple.com/kr/app/bananabook/id6836919105"
+      "ko": "https://apps.apple.com/kr/app/bananacard/id6836919105"
     },
     "support_links": {
       "Contact & support ↗": "apps/bananabook/contact.html",
