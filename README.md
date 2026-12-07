@@ -52,7 +52,7 @@ python3 scripts/build-cloudflare.py
 python3 -m http.server 18766 --bind 127.0.0.1 --directory dist
 ```
 
-`public/404.html` handles missing URLs. `public/_headers` sets the Content Security Policy, HTTPS and browser permission policies, cache rules, and search indexing restrictions for Cloudflare deployment URLs. The site serves scripts and fonts locally and loads App Store images from Apple's CDN.
+`public/404.html` handles missing URLs. `public/_redirects` sends retired page URLs to their current pages. `public/_headers` sets the Content Security Policy, HTTPS and browser permission policies, cache rules, and search indexing restrictions for Cloudflare deployment URLs. The site serves scripts and fonts locally and loads App Store images from Apple's CDN.
 
 Stylesheet and script URLs include content hashes so returning visitors receive updated assets. The self-hosted SUIT font has a versioned filename and a one-year cache lifetime. When updating it, update its references and keep its SIL Open Font License in `public/assets/fonts/`. [Official SUIT distribution](https://github.com/sun-typeface/SUIT/tree/2.0.5)
 

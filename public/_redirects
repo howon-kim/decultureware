@@ -1,0 +1,8 @@
+# BananaBook was renamed BananaCard. Its support pages stay at /apps/bananabook/.
+/apps/bananabook.html      /apps/bananacard      301
+/apps/bananabook           /apps/bananacard      301
+/apps/bananabook/          /apps/bananacard      301
+/ko/apps/bananabook.html   /ko/apps/bananacard   301
+/ko/apps/bananabook        /ko/apps/bananacard   301
+/ja/apps/bananabook.html   /ja/apps/bananacard   301
+/ja/apps/bananabook        /ja/apps/bananacard   301

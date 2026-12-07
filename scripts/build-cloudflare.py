@@ -11,7 +11,7 @@ PUBLIC_FILES = ('index.html', '404.html', 'showroom.css', 'showroom.js', 'subpag
                 'theme.css', 'theme.js',
                 'type-lens.css', 'type-lens.js', 'assets/fonts/DCW-Pixel-v1.woff2',
                 'assets/type/culture-dancheong.webp',
-                '_headers', 'assets/fonts/SUIT-Variable-v2.0.5.woff2',
+                '_headers', '_redirects', 'assets/fonts/SUIT-Variable-v2.0.5.woff2',
                 'assets/fonts/SUIT-LICENSE.txt')
 PUBLIC_EXTENSIONS = {'.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.avif',
                      '.gif', '.svg', '.ico', '.woff', '.woff2', '.ttf'}
