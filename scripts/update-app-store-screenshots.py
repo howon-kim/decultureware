@@ -49,19 +49,22 @@ def main():
     data = load_screenshots()
     for slug, (app_id, name, entity) in app_catalog.items():
         app = apps.get(app_id, {})
-        if entity == "macSoftware" and app and app.get("kind") != "mac-software":
-            # Universal apps return iPhone screenshots; the lookup API omits Mac ones.
-            print(f"{name}: lookup returns iOS screenshots only; keeping saved Mac screenshots")
-            continue
         urls = valid_urls(app.get("screenshotUrls", []))
         if not urls:
             print(f"{name}: unavailable; keeping existing screenshots")
             continue
-        data.setdefault(slug, {})["iphone"] = urls
+        saved = data.setdefault(slug, {})
+        if app.get("kind") == "mac-software":
+            saved["mac"] = urls
+            print(f"{name}: {len(urls)} Apple-hosted Mac screenshots")
+            continue
+        # iOS and universal apps; the lookup API omits a universal app's Mac screenshots.
+        saved["iphone"] = urls
         ipad = valid_urls(app.get("ipadScreenshotUrls", []))
         if ipad:
-            data[slug]["ipad"] = ipad
-        print(f"{name}: {len(urls)} Apple-hosted screenshots")
+            saved["ipad"] = ipad
+        note = "; keeping saved Mac screenshots" if entity == "macSoftware" else ""
+        print(f"{name}: {len(urls)} Apple-hosted iPhone screenshots{note}")
     save_screenshots(data)
 
     import runpy

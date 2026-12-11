@@ -19,7 +19,7 @@ if (collection) {
     function updateApps() {
         let count = 0;
         cards.forEach(card => {
-            const matchesPlatform = platform === 'all' || card.dataset.platform === platform;
+            const matchesPlatform = platform === 'all' || card.dataset.platform.split(' ').includes(platform);
             const matchesPurpose = purpose === 'all' || card.dataset.category === purpose;
             card.hidden = !matchesPlatform || !matchesPurpose;
             if (!card.hidden) count++;

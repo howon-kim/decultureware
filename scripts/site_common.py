@@ -32,14 +32,26 @@ def save_screenshots(data):
     SCREENSHOTS.write_text(SCREENSHOT_PREFIX + json.dumps(data, indent=2) + ";\n", encoding="utf-8")
 
 
-def screenshot_urls(app, data, device="iphone"):
+def primary_device(app):
+    return "mac" if app["platform"] == "mac" else "iphone"
+
+
+def app_platforms(app):
+    """Filter groups an app belongs to: "mac", "mobile" or both."""
+    return app.get("platforms", [app["platform"]])
+
+
+def screenshot_urls(app, data, device=None):
+    """Saved screenshots are keyed by device: mac, iphone or ipad."""
+    device = device or primary_device(app)
     urls = data.get(app["slug"], {}).get(device, [])
-    if not urls and device == "iphone" and app.get("screenshots"):
+    primary = device == primary_device(app)
+    if not urls and primary and app.get("screenshots"):
         # Apps outside the App Store ship their own images with known sizes.
         urls = [shot["src"] for shot in app["screenshots"]]
-    if not urls and device == "iphone" and app.get("preview"):
+    if not urls and primary and app.get("preview"):
         urls = [app["preview"]]
-    if not urls and device == "iphone" and app["slug"] == "bananasnap":
+    if not urls and primary and app["slug"] == "bananasnap":
         urls = ["bananasnap/images/" + name + "-2880x1800.png"
                 for name in ["02-snapshot", "03-preview", "04-library"]]
     return urls

@@ -2,7 +2,9 @@
 """Generate the static home and app pages from apps.json and Apple image URLs."""
 from html import escape as e
 import re
-from site_common import PUBLIC_DIR, ROOT, load_apps, load_screenshots, screenshot_urls, version_public_assets, theme_head
+from site_common import PUBLIC_DIR, ROOT, app_platforms, load_apps, load_screenshots, primary_device, screenshot_urls, version_public_assets, theme_head
+
+DEVICE_NAMES = {'mac': 'Mac', 'iphone': 'iPhone', 'ipad': 'iPad'}
 
 
 PURPOSES = {
@@ -20,25 +22,27 @@ PURPOSES = {
 def build():
  apps=load_apps()
  data=load_screenshots()
- def shots(a,device='iphone'):
+ def shots(a,device=None):
   return screenshot_urls(a,data,device)
  def asset(url,base):return url if url.startswith('https://') else base+url
  def icon(a,base='',eager=False):
   # Apple's thumbnail service keeps small UI icons sharp without the 512px payload.
   url=re.sub(r'/\d+x\d+bb\.(png|jpg)$', r'/160x160bb.\1', a['icon']) if a['icon'].startswith('https://is1-ssl.mzstatic.com/') else a['icon']
   return f'<img class="app-icon" src="{e(asset(url,base))}" alt="" width="52" height="52" loading="{"eager" if eager else "lazy"}" decoding="async">' if a['icon'] else '<span class="app-icon banana-icon" aria-hidden="true">b.</span>'
- def dimensions(a,url=''):
+ def dimensions(a,url='',device=None):
   # Self-hosted screenshots declare their sizes; Mac App Store images are 800x500.
   for shot in a.get('screenshots',[]):
    if shot['src']==url:return f' width="{shot["width"]}" height="{shot["height"]}"'
-  return ' width="800" height="500"' if a['platform']=='mac' else ''
- def platform(a):return 'Mac' if a['platform']=='mac' else ('iPhone & iPad' if a['slug']=='baytransit' else 'iPhone')
+  return ' width="800" height="500"' if (device or primary_device(a))=='mac' else ''
+ def platform(a):
+  mobile='iPhone & iPad' if a['slug'] in ('baytransit','bananacal') else 'iPhone'
+  return ', '.join(p for p,on in (('Mac','mac' in app_platforms(a)),(mobile,'mobile' in app_platforms(a))) if on)
  def shell(title,description,body,base='',extra_head=''):
   return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(description)}">{theme_head(base)}<title>{e(title)} · Design Culture Software</title><link rel="preload" href="{base}assets/fonts/SUIT-Variable-v2.0.5.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://is1-ssl.mzstatic.com"><link rel="stylesheet" href="{base}showroom.css"><script src="{base}showroom.js" defer></script>{extra_head}</head><body><a class="skip" href="#main">Skip to content</a><header class="header wrap"><a class="brand" href="{base}index.html" aria-label="Design Culture Software home"><span class="brand-mark">dcw.</span><span class="brand-name">Design Culture<br>Software</span></a><nav aria-label="Main navigation"><a href="{base}index.html#apps">The apps</a><a href="{base}index.html#studio">The studio</a><a class="contact-link" href="mailto:feedback@decultureware.com">Say hello <span aria-hidden="true">↗</span></a></nav></header>{body}<footer class="wrap footer"><a class="brand-mark" href="{base}index.html">dcw.</a><p>Small tools. Everyday possibilities.</p><span>© 2026 Design Culture Software</span><a href="https://findnshot.com/" target="_blank" rel="noopener noreferrer">FindnShot ↗</a><a href="https://totowakiki.com/" target="_blank" rel="noopener noreferrer">Toto &amp; Kiki ↗</a><a href="mailto:feedback@decultureware.com">Get in touch ↗</a></footer></body></html>'''
  def card(a):
   image=shots(a)[0]
   store_link=f'<a href="{e(a["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Get {a["name"]} on the App Store">App Store ↗</a>' if a.get('url') else f'<a href="{e(a["download"])}" target="_blank" rel="noopener noreferrer" aria-label="Download {a["name"]} from GitHub">Download ↗</a>' if a.get('download') else '<span class="coming-soon">Coming soon</span>'
-  return f'''<article class="app-card" id="{a['slug']}" data-platform="{a['platform']}" data-category="{e(a['category'])}"><a class="card-art {a['platform']}" style="--tint:{a['color']}" href="apps/{a['slug']}.html" aria-label="Explore {a['name']}"><span class="art-label">{a['category']}</span><img src="{e(image)}" alt="{a['name']} preview"{dimensions(a,image)} loading="lazy" decoding="async"><span class="art-arrow" aria-hidden="true">↗</span></a><div class="card-title">{icon(a)}<div><h3><a href="apps/{a['slug']}.html">{a['name']}</a></h3><span>{platform(a)}</span></div></div><p>{a['tagline']}</p><div class="card-links"><a href="apps/{a['slug']}.html">Explore app <span aria-hidden="true">↗</span></a>{store_link}</div></article>'''
+  return f'''<article class="app-card" id="{a['slug']}" data-platform="{' '.join(app_platforms(a))}" data-category="{e(a['category'])}"><a class="card-art {a['platform']}" style="--tint:{a['color']}" href="apps/{a['slug']}.html" aria-label="Explore {a['name']}"><span class="art-label">{a['category']}</span><img src="{e(image)}" alt="{a['name']} preview"{dimensions(a,image)} loading="lazy" decoding="async"><span class="art-arrow" aria-hidden="true">↗</span></a><div class="card-title">{icon(a)}<div><h3><a href="apps/{a['slug']}.html">{a['name']}</a></h3><span>{platform(a)}</span></div></div><p>{a['tagline']}</p><div class="card-links"><a href="apps/{a['slug']}.html">Explore app <span aria-hidden="true">↗</span></a>{store_link}</div></article>'''
  cards=''.join(card(a) for a in apps)
  categories={a['category'] for a in apps}
  purposes=''.join(f'<button type="button" data-filter-purpose="{e(category)}" aria-pressed="false">{label}</button>'
@@ -81,13 +85,13 @@ def build():
  (PUBLIC_DIR/'index.html').write_text(shell('Thoughtful apps for everyday life','Discover independent apps for Mac, iPhone, and iPad from Design Culture Software.',body,extra_head=lens_assets))
  for a in apps:
   gallery=''
-  devices=['iphone']+(['ipad'] if shots(a,'ipad') else [])
-  toggles=''.join(f'<button data-device="{d}" aria-pressed="{str(i==0).lower()}">{"Mac" if a["platform"]=="mac" else ("iPad" if d=="ipad" else "iPhone")}</button>' for i,d in enumerate(devices)) if len(devices)>1 else ''
+  devices=[d for d in dict.fromkeys([primary_device(a),*DEVICE_NAMES]) if shots(a,d)]
+  toggles=''.join(f'<button data-device="{d}" aria-pressed="{str(i==0).lower()}">{DEVICE_NAMES[d]}</button>' for i,d in enumerate(devices)) if len(devices)>1 else ''
   for i,d in enumerate(devices):
-   images=''.join(f'<button class="screenshot" aria-label="Enlarge {a["name"]} screenshot {j+1}"><img src="{e(asset(url,"../"))}" alt="{a["name"]} screenshot {j+1}"{dimensions(a,url)} loading="lazy" decoding="async"></button>' for j,url in enumerate(shots(a,d)))
-   gallery+=f'<div class="screenshots {a["platform"]}" data-gallery="{d}" {"hidden" if i else ""}>{images}</div>'
+   images=''.join(f'<button class="screenshot" aria-label="Enlarge {a["name"]} screenshot {j+1}"><img src="{e(asset(url,"../"))}" alt="{a["name"]} screenshot {j+1}"{dimensions(a,url,d)} loading="lazy" decoding="async"></button>' for j,url in enumerate(shots(a,d)))
+   gallery+=f'<div class="screenshots {"mac" if d=="mac" else "mobile"}" data-gallery="{d}" {"hidden" if i else ""}>{images}</div>'
   features=''.join(f'<div><span>0{i+1}</span><h3>{e(f)}</h3></div>' for i,f in enumerate(a['features']))
-  store_button=f'<a class="button" href="{e(a["url"])}" target="_blank" rel="noopener noreferrer">Download on {"Mac " if a["platform"]=="mac" else ""}App Store ↗</a>' if a.get('url') else f'<a class="button" href="{e(a["download"])}" target="_blank" rel="noopener noreferrer">Download for Mac ↗</a>' if a.get('download') else '<span class="button unavailable">Coming soon</span>'
+  store_button=f'<a class="button" href="{e(a["url"])}" target="_blank" rel="noopener noreferrer">Download on {"Mac " if app_platforms(a)==["mac"] else ""}App Store ↗</a>' if a.get('url') else f'<a class="button" href="{e(a["download"])}" target="_blank" rel="noopener noreferrer">Download for Mac ↗</a>' if a.get('download') else '<span class="button unavailable">Coming soon</span>'
   if a.get('install'):store_button+=f'<p class="install">Or install with Homebrew<code>{e(a["install"])}</code></p>'
   if a.get('source'):store_button+=f'<p><a class="text-link" href="{e(a["source"])}" target="_blank" rel="noopener noreferrer">Free and open source on GitHub ↗</a></p>'
   if a['slug']=='bananacal':store_button+='<p><a class="text-link" href="../bananacal/contact.html">Share feedback ↗</a></p>'

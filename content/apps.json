@@ -27,9 +27,10 @@
     "slug": "bananacal",
     "name": "BananaCal",
     "platform": "mac",
+    "platforms": ["mac", "mobile"],
     "category": "Calendar",
     "tagline": "A little more room for your day.",
-    "description": "Your calendar, reminders, weather, and world clocks. Together, right in your Mac’s menu bar.",
+    "description": "Your calendar, reminders, weather, and world clocks. Together in your Mac’s menu bar, and on iPhone and iPad with widgets and Live Activities.",
     "features": [
       "Your month at a glance",
       "Events and reminders, together",
