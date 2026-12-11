@@ -49,6 +49,10 @@ def main():
     data = load_screenshots()
     for slug, (app_id, name, entity) in app_catalog.items():
         app = apps.get(app_id, {})
+        if entity == "macSoftware" and app and app.get("kind") != "mac-software":
+            # Universal apps return iPhone screenshots; the lookup API omits Mac ones.
+            print(f"{name}: lookup returns iOS screenshots only; keeping saved Mac screenshots")
+            continue
         urls = valid_urls(app.get("screenshotUrls", []))
         if not urls:
             print(f"{name}: unavailable; keeping existing screenshots")
