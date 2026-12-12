@@ -55,16 +55,13 @@ window.appStoreScreenshots = {
   },
   "bananacal": {
     "mac": [
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/02/1c/67/021c67be-9d1b-fb92-5750-f00dd03fb93e/01.png/800x500bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/73/27/78/7327782f-72bc-b304-281a-40494244b5da/02.png/800x500bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ac/38/1e/ac381e31-9183-9048-3762-dbdf2c9e1313/03.png/800x500bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e5/b1/ed/e5b1ed7d-d57f-e75b-6bbe-322f8d265cdf/04.png/800x500bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9b/45/97/9b459718-0819-2c58-f15c-6a30b6780ee3/05.png/800x500bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a7/62/8b/a7628b6d-d452-3324-2921-c3dac880132c/06.png/800x500bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f3/79/86/f3798625-9d3d-2d76-4604-3cfd93900b70/07.png/800x500bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/84/2b/30/842b307e-d238-f1ab-1005-72370e1f5a19/08.png/800x500bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/59/12/4d/59124dfc-5247-8211-4b30-55ff1789eb85/09.png/800x500bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ea/e2/bb/eae2bbfc-ed40-1ffa-2287-49f7c3d4d322/10.png/800x500bb.jpg"
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6f/1d/6f/6f1d6fc4-962b-79fc-bbb2-bb2096d08569/01-hero.png/800x500bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a3/4c/78/a34c783b-3bd3-a6dd-97a2-e746bb24ac48/02-island.png/800x500bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0d/7b/fd/0d7bfd4f-11bc-ad34-a2af-4763ca62b82f/03-widgets.png/800x500bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/86/a8/02/86a80299-e331-a6af-511b-b239c15aeb13/04-cards.png/800x500bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/33/fd/ea/33fdeafa-ad33-e1d2-063f-bcba250a6327/05-timeline.png/800x500bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/60/7c/2d/607c2de6-0159-199f-e9ff-d9e64fac2c48/06-themes.png/800x500bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bd/8b/da/bd8bdaed-d93c-2920-866e-e30f86910ddd/07-reminders.png/800x500bb.jpg"
     ],
     "iphone": [
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fc/6d/7e/fc6d7ed8-8844-bdba-7624-76bb8a41d32d/01-agenda.png/320x480bb.jpg",
