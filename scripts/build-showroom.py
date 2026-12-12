@@ -2,21 +2,22 @@
 """Generate the static home and app pages from apps.json and Apple image URLs."""
 from html import escape as e
 import re
-from site_common import PUBLIC_DIR, ROOT, app_platforms, load_apps, load_screenshots, primary_device, screenshot_urls, version_public_assets, theme_head
+from site_common import PUBLIC_DIR, ROOT, app_colors, app_platforms, load_apps, load_screenshots, primary_device, screenshot_urls, site_header, version_public_assets, theme_head
 
 DEVICE_NAMES = {'mac': 'Mac', 'iphone': 'iPhone', 'ipad': 'iPad'}
 
 
-PURPOSES = {
-    'Business cards': 'Organize business cards',
-    'Calendar': 'Plan my day',
-    'Screen capture': 'Capture my screen',
-    'Transit': 'Get around',
-    'Fitness': 'Track workouts',
-    'Food & habits': 'Plan meals',
-    'Terminal': 'Work in a terminal',
-    'Work & time': 'Log work hours',
-}
+BANANA_ORDER = ('bananacal', 'bananacard', 'bananasnap', 'bananashell')
+
+
+def sized(url, size):
+    """Ask Apple's thumbnail service for a sharper copy; other images stay as they are."""
+    if not url.startswith('https://is1-ssl.mzstatic.com/'):
+        return url
+    return re.sub(r'/\d+x\d+bb\.(png|jpg)$', rf'/{size}bb.\1', url)
+
+
+SIZES = {'mac': '1600x1000', 'iphone': '640x1388', 'ipad': '960x1280'}
 
 
 def build():
@@ -26,83 +27,76 @@ def build():
   return screenshot_urls(a,data,device)
  def asset(url,base):return url if url.startswith('https://') else base+url
  def icon(a,base='',eager=False):
-  # Apple's thumbnail service keeps small UI icons sharp without the 512px payload.
-  url=re.sub(r'/\d+x\d+bb\.(png|jpg)$', r'/160x160bb.\1', a['icon']) if a['icon'].startswith('https://is1-ssl.mzstatic.com/') else a['icon']
-  return f'<img class="app-icon" src="{e(asset(url,base))}" alt="" width="52" height="52" loading="{"eager" if eager else "lazy"}" decoding="async">' if a['icon'] else '<span class="app-icon banana-icon" aria-hidden="true">b.</span>'
+  # Some icons ship with a transparent margin; icon_zoom brings them to the same visual size.
+  zoom=f' style="--zoom:{a["icon_zoom"]}"' if a.get('icon_zoom') else ''
+  return f'<span class="ic"><img src="{e(asset(sized(a["icon"],"320x320"),base))}" alt=""{zoom} width="160" height="160" crossorigin="anonymous" loading="{"eager" if eager else "lazy"}" decoding="async"></span>'
  def dimensions(a,url='',device=None):
-  # Self-hosted screenshots declare their sizes; Mac App Store images are 800x500.
+  # Self-hosted screenshots declare their sizes; App Store images use the sizes we request.
   for shot in a.get('screenshots',[]):
    if shot['src']==url:return f' width="{shot["width"]}" height="{shot["height"]}"'
-  return ' width="800" height="500"' if (device or primary_device(a))=='mac' else ''
+  return {'mac':' width="1600" height="1000"','iphone':' width="640" height="1388"'}.get(device or primary_device(a),'')
  def platform(a):
-  mobile='iPhone & iPad' if a['slug'] in ('baytransit','bananacal') else 'iPhone'
+  mobile='iPhone & iPad' if a['slug'] in ('baytransit','bananacal','lingobrowser') else 'iPhone'
   return ', '.join(p for p,on in (('Mac','mac' in app_platforms(a)),(mobile,'mobile' in app_platforms(a))) if on)
- def shell(title,description,body,base='',extra_head=''):
-  return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(description)}">{theme_head(base)}<title>{e(title)} · Design Culture Software</title><link rel="preload" href="{base}assets/fonts/SUIT-Variable-v2.0.5.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://is1-ssl.mzstatic.com"><link rel="stylesheet" href="{base}showroom.css"><script src="{base}showroom.js" defer></script>{extra_head}</head><body><a class="skip" href="#main">Skip to content</a><header class="header wrap"><a class="brand" href="{base}index.html" aria-label="Design Culture Software home"><span class="brand-mark">dcw.</span><span class="brand-name">Design Culture<br>Software</span></a><nav aria-label="Main navigation"><a href="{base}index.html#apps">The apps</a><a href="{base}index.html#studio">The studio</a><a class="contact-link" href="mailto:feedback@decultureware.com">Say hello <span aria-hidden="true">↗</span></a></nav></header>{body}<footer class="wrap footer"><a class="brand-mark" href="{base}index.html">dcw.</a><p>Small tools. Everyday possibilities.</p><span>© 2026 Design Culture Software</span><a href="https://findnshot.com/" target="_blank" rel="noopener noreferrer">FindnShot ↗</a><a href="https://totowakiki.com/" target="_blank" rel="noopener noreferrer">Toto &amp; Kiki ↗</a><a href="mailto:feedback@decultureware.com">Get in touch ↗</a></footer></body></html>'''
- def card(a):
-  image=shots(a)[0]
-  store_link=f'<a href="{e(a["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Get {a["name"]} on the App Store">App Store ↗</a>' if a.get('url') else f'<a href="{e(a["download"])}" target="_blank" rel="noopener noreferrer" aria-label="Download {a["name"]} from GitHub">Download ↗</a>' if a.get('download') else '<span class="coming-soon">Coming soon</span>'
-  return f'''<article class="app-card" id="{a['slug']}" data-platform="{' '.join(app_platforms(a))}" data-category="{e(a['category'])}"><a class="card-art {a['platform']}" style="--tint:{a['color']}" href="apps/{a['slug']}.html" aria-label="Explore {a['name']}"><span class="art-label">{a['category']}</span><img src="{e(image)}" alt="{a['name']} preview"{dimensions(a,image)} loading="lazy" decoding="async"><span class="art-arrow" aria-hidden="true">↗</span></a><div class="card-title">{icon(a)}<div><h3><a href="apps/{a['slug']}.html">{a['name']}</a></h3><span>{platform(a)}</span></div></div><p>{a['tagline']}</p><div class="card-links"><a href="apps/{a['slug']}.html">Explore app <span aria-hidden="true">↗</span></a>{store_link}</div></article>'''
- cards=''.join(card(a) for a in apps)
- categories={a['category'] for a in apps}
- purposes=''.join(f'<button type="button" data-filter-purpose="{e(category)}" aria-pressed="false">{label}</button>'
-                  for category,label in PURPOSES.items() if category in categories)
- lens_words=' '.join(f'<span class="type-{word.lower()}">{word}</span>'
-                     for word in ('DESIGN','CULTURE','SOFTWARE'))
- lens_assets='<link rel="stylesheet" href="type-lens.css"><script src="type-lens.js" defer></script>'
- body=f'''<main id="main">
-  <section class="type-hero wrap">
-    <div class="type-hero-content">
-      <div class="type-lens" role="group" aria-label="Type lens">
-        <h1 class="type-lens-words" lang="en">{lens_words}</h1>
-        <div class="type-lens-words type-lens-alternate" lang="en" aria-hidden="true">{lens_words}</div>
-        <span class="type-lens-rim" aria-hidden="true"></span>
-      </div>
-      <p>Independent apps for the things you do every day.</p>
-    </div>
-  </section>
-  <section class="collection wrap" id="apps" tabindex="-1">
-    <div class="section-heading">
-      <div><p class="eyebrow">THE COLLECTION</p><h2>Find your everyday.</h2></div>
-      <div class="filters" role="group" aria-label="Filter apps by platform" data-app-filters hidden>
-        <button type="button" data-filter-platform="all" aria-pressed="true">All devices</button>
-        <button type="button" data-filter-platform="mac" aria-pressed="false">Mac</button>
-        <button type="button" data-filter-platform="mobile" aria-pressed="false">iPhone &amp; iPad</button>
-      </div>
-    </div>
-    <div class="purpose-filters" role="group" aria-label="Filter apps by use" data-app-filters hidden>
-      <span>I want to</span>
-      <button type="button" data-filter-purpose="all" aria-pressed="true">Any use</button>{purposes}
-    </div>
-    <p class="sr-only" id="filter-status" aria-live="polite"></p>
-    <div class="empty-apps" hidden><p>No apps match these filters.</p><button type="button" data-clear-filters>Clear filters</button></div>
-    <div class="app-grid">{cards}</div>
-  </section>
-  <section class="banana-series wrap"><div><p class="eyebrow">THE BANANA SERIES</p><h2>Good company<br>for every day.</h2></div><div><p>Tools for your schedule, screenshots, terminal sessions, and business cards.</p><div class="series-links"><a href="apps/bananacard.html">BananaCard ↗</a><a href="apps/bananacal.html">BananaCal ↗</a><a href="apps/bananasnap.html">BananaSnap ↗</a><a href="apps/bananashell.html">bananaShell ↗</a></div></div><span class="series-decoration" aria-hidden="true">( b. )</span></section>
-  <section class="studio wrap" id="studio"><p class="eyebrow">A NOTE FROM THE STUDIO</p><div><h2>Software that fits<br>into your day.</h2><p>Design Culture Software is an independent collection of apps for everyday life. A clearer calendar. An easier commute. A new way to see where you’ve been.</p><p>Small, focused tools, made with care.</p><a class="text-link" href="mailto:feedback@decultureware.com">Have a thought? Say hello ↗</a></div></section>
-</main>'''
+ def shell(title,description,body,base='',extra_head='',app=None,footer=''):
+  color=f' class="app" style="{app_colors(app)}"' if app else ''
+  footer=footer or f'''<footer class="wrap footer"><a class="brand-mark" href="{base}index.html">dcw.</a><span>© 2026 Design Culture Software</span>{elsewhere}</footer>'''
+  return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(description)}">{theme_head(base)}<title>{e(title)} · Design Culture Software</title><link rel="preload" href="{base}assets/fonts/DCW-Suite-v1.woff2" as="font" type="font/woff2" crossorigin><link rel="preconnect" href="https://is1-ssl.mzstatic.com"><link rel="stylesheet" href="{base}showroom.css">{extra_head}</head><body{color}><a class="skip" href="#main">Skip to content</a>{site_header(base)}{body}{footer}</body></html>'''
+ elsewhere='<a href="https://findnshot.com/" target="_blank" rel="noopener noreferrer">FindnShot ↗</a><a href="https://totowakiki.com/" target="_blank" rel="noopener noreferrer">Toto &amp; Kiki ↗</a><a href="mailto:feedback@decultureware.com">feedback@decultureware.com</a>'
+ def store(a):
+  if a.get('url'):return f'<a class="st" href="{e(a["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Get {a["name"]} on the App Store">App Store ↗</a>'
+  if a.get('download'):return f'<a class="st" href="{e(a["download"])}" target="_blank" rel="noopener noreferrer" aria-label="Download {a["name"]} from GitHub">Download ↗</a>'
+  return '<span class="st">Coming soon</span>'
+ def picture(a,url,eager):
+  return f'<img src="{e(sized(url,SIZES[primary_device(a)]))}" alt=""{dimensions(a,url)} crossorigin="anonymous" loading="{"eager" if eager else "lazy"}" decoding="async">'
+ def clause(a):
+  before,after=a['phrase']
+  return f'<a href="#{a["slug"]}" class="app" style="{app_colors(a)}"><span>{before}</span>{icon(a,eager=True)}<span>{after}</span></a>'
+ def panel(a,eager):
+  page=f'apps/{a["slug"]}.html'
+  pictures=''.join(picture(a,url,eager) for url in shots(a)[:2])
+  # The zero-height mark is the link target: a sticky panel itself has no fixed place to scroll to.
+  return f'''<span class="mark" id="{a['slug']}"></span><section class="panel app {a['platform']}" style="{app_colors(a)}" aria-labelledby="{a['slug']}-name"><div class="tx">{icon(a,eager=eager)}<h2 id="{a['slug']}-name"><a href="{page}">{e(a['name'])}</a></h2><p class="t">{e(a['tagline'])}</p><p class="d">{e(a['description'])}</p><p class="m"><span>{platform(a)}</span>{store(a)}</p></div><a class="pics" href="{page}" aria-hidden="true" tabindex="-1">{pictures}</a></section>'''
+ def support_paths(a):
+  links=a.get('support_links')
+  if links:return list(zip(('Support','Privacy policy'),links.values()))
+  return [(label,f"{a['slug']}/{name}.html") for label,name in (('Support','contact'),('Privacy policy','privacy'),('Terms','terms'))]
+ by_slug={a['slug']:a for a in apps}
+ bananas=[by_slug[slug] for slug in BANANA_ORDER if slug in by_slug]
+ bananas+=[a for a in apps if a['slug'].startswith('banana') and a not in bananas]
+ ordered=bananas+[a for a in apps if a not in bananas]
+ def shortcut(a):return f'<a href="#{a["slug"]}" aria-label="{e(a["name"])}">{icon(a,eager=True)}<span class="tip" aria-hidden="true">{e(a["name"])}</span></a>'
+ dock=''.join(map(shortcut,bananas))+'<span class="sep" aria-hidden="true"></span>'+''.join(shortcut(a) for a in ordered if a not in bananas)
+ docs=''.join(f'<div><b>{e(a["name"])}</b>'+''.join(f'<a href="{e(path)}" aria-label="{e(a["name"])}: {label}">{label}</a>' for label,path in support_paths(a))+'</div>' for a in ordered)
+ home_assets='<link rel="stylesheet" href="home.css"><script src="home.js" defer></script><script src="glass.js" defer></script>'
+ body=f'''<main id="main"><div class="hero"><h1>{' '.join(map(clause,ordered))}</h1></div><div id="apps">{''.join(panel(a,i==0) for i,a in enumerate(ordered))}</div></main>'''
+ footer=f'''<footer class="home-footer"><p class="closing">Small, focused tools, made with care.</p><div class="docs" id="support" tabindex="-1"><h2>Support and privacy by app</h2>{docs}</div><p class="legal"><span>© 2026 Design Culture Software</span>{elsewhere}</p></footer><nav class="dock" aria-label="App shortcuts"><div class="glass"></div>{dock}</nav>'''
  (PUBLIC_DIR/'apps').mkdir(parents=True,exist_ok=True)
- (PUBLIC_DIR/'index.html').write_text(shell('Thoughtful apps for everyday life','Discover independent apps for Mac, iPhone, and iPad from Design Culture Software.',body,extra_head=lens_assets))
- for a in apps:
-  gallery=''
-  devices=[d for d in dict.fromkeys([primary_device(a),*DEVICE_NAMES]) if shots(a,d)]
-  toggles=''.join(f'<button data-device="{d}" aria-pressed="{str(i==0).lower()}">{DEVICE_NAMES[d]}</button>' for i,d in enumerate(devices)) if len(devices)>1 else ''
-  for i,d in enumerate(devices):
-   images=''.join(f'<button class="screenshot" aria-label="Enlarge {a["name"]} screenshot {j+1}"><img src="{e(asset(url,"../"))}" alt="{a["name"]} screenshot {j+1}"{dimensions(a,url,d)} loading="lazy" decoding="async"></button>' for j,url in enumerate(shots(a,d)))
-   gallery+=f'<div class="screenshots {"mac" if d=="mac" else "mobile"}" data-gallery="{d}" {"hidden" if i else ""}>{images}</div>'
-  features=''.join(f'<div><span>0{i+1}</span><h3>{e(f)}</h3></div>' for i,f in enumerate(a['features']))
+ (PUBLIC_DIR/'index.html').write_text(shell('Thoughtful apps for everyday life','Discover independent apps for Mac, iPhone, and iPad from Design Culture Software.',body,extra_head=home_assets,footer=footer))
+ def enlarge(a,url,d,n,eager=False):
+  return f'<button class="screenshot" aria-label="Enlarge {a["name"]} screenshot {n}"><img src="{e(asset(sized(url,SIZES[d]),"../"))}" alt="{a["name"]} screenshot {n}"{dimensions(a,url,d)} crossorigin="anonymous" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async"></button>'
+ for a in ordered:
+  first=primary_device(a)
+  # The opening shows the first screenshots; the gallery carries on from there.
+  lead=1 if first=='mac' else 2
+  opening=''.join(enlarge(a,url,first,n,True) for n,url in enumerate(shots(a)[:lead],1))
+  galleries={}
+  for d in dict.fromkeys([first,*DEVICE_NAMES]):
+   skip=lead if d==first else 0
+   images=''.join(enlarge(a,url,d,n) for n,url in enumerate(shots(a,d)[skip:],skip+1))
+   if images:galleries[d]=images
+  def strip(d,images):
+   heading=f'<h2 class="wrap">{DEVICE_NAMES[d]}</h2>' if len(galleries)>1 else ''
+   arrows=''.join(f'<button class="arrow {side}" data-step="{step}" aria-label="{label}"><span class="glass"></span><span>{sign}</span></button>' for side,step,label,sign in (('back-arrow',-1,'Previous screenshot','←'),('on-arrow',1,'Next screenshot','→')))
+   return f'<div class="device">{heading}<div class="strip"><div class="screenshots {"mac" if d=="mac" else "mobile"}" data-gallery="{d}">{images}</div>{arrows}</div></div>'
+  gallery=f'''<section class="gallery" aria-label="A closer look.">{''.join(strip(d,images) for d,images in galleries.items())}</section>''' if galleries else ''
+  features=''.join(f'<li>{e(f)}</li>' for f in a['features'])
   store_button=f'<a class="button" href="{e(a["url"])}" target="_blank" rel="noopener noreferrer">Download on {"Mac " if app_platforms(a)==["mac"] else ""}App Store ↗</a>' if a.get('url') else f'<a class="button" href="{e(a["download"])}" target="_blank" rel="noopener noreferrer">Download for Mac ↗</a>' if a.get('download') else '<span class="button unavailable">Coming soon</span>'
-  if a.get('install'):store_button+=f'<p class="install">Or install with Homebrew<code>{e(a["install"])}</code></p>'
-  if a.get('source'):store_button+=f'<p><a class="text-link" href="{e(a["source"])}" target="_blank" rel="noopener noreferrer">Free and open source on GitHub ↗</a></p>'
-  if a['slug']=='bananacal':store_button+='<p><a class="text-link" href="../bananacal/contact.html">Share feedback ↗</a></p>'
-  support = a.get('support_links', {
-   'Contact & support ↗': f"{a['slug']}/contact.html",
-   'Privacy policy ↗': f"{a['slug']}/privacy.html",
-   'Terms & conditions ↗': f"{a['slug']}/terms.html",
-  })
-  support_links = ''.join(f'<a href="../{e(path)}">{label}</a>' for label, path in support.items())
-  body=f'''<main id="main" class="detail"><section class="wrap detail-hero"><a class="back" href="../index.html#apps">← All apps</a><div class="detail-intro"><div>{icon(a,'../',eager=True)}<p class="eyebrow">{a['category']} / {platform(a)}</p><h1>{a['name']}</h1><h2>{a['tagline']}</h2><p>{a['description']}</p>{store_button}</div><div class="detail-art {a['platform']}" style="--tint:{a['color']}"><img src="{e(asset(shots(a)[0],'../'))}" alt="{a['name']} app preview"{dimensions(a,shots(a)[0])} fetchpriority="high" decoding="async"></div></div></section><section class="wrap features">{features}</section><section class="wrap screenshot-section"><div class="section-heading"><h2>A closer look.</h2><div class="filters" role="group" aria-label="Screenshot device">{toggles}</div></div><p class="gallery-hint">Scroll to explore. Select a screenshot to take a closer look.</p>{gallery}</section><nav class="wrap support-links" aria-label="{a['name']} support">{support_links}</nav></main><dialog class="lightbox" aria-label="Screenshot viewer"><button class="close" aria-label="Close screenshot">×</button><button class="previous" aria-label="Previous screenshot">←</button><img alt=""><button class="next" aria-label="Next screenshot">→</button><p class="image-count" aria-live="polite"></p></dialog>'''
-  (PUBLIC_DIR/'apps'/f'{a["slug"]}.html').write_text(shell(a['name'],a['description'],body,'../'))
+  extra=f'<p class="install">Or install with Homebrew<code>{e(a["install"])}</code></p>' if a.get('install') else ''
+  if a.get('source'):extra+=f'<p><a class="text-link" href="{e(a["source"])}" target="_blank" rel="noopener noreferrer">Free and open source on GitHub ↗</a></p>'
+  support_links=''.join(f'<a href="../{e(path)}">{label}</a>' for label,path in support_paths(a))
+  body=f'''<main id="main" class="detail"><section class="opening wrap {a['platform']}"><a class="back" href="../index.html#{a['slug']}">← All apps</a><div class="intro">{icon(a,'../',eager=True)}<h1>{a['name']}</h1><p class="t">{a['tagline']}</p><p class="d">{a['description']}</p><p class="m">{store_button}</p>{extra}</div><div class="lead" data-lead="{first}">{opening}</div></section>{gallery}<ul class="wrap features">{features}</ul><nav class="wrap support-links" aria-label="{a['name']} support">{support_links}</nav></main><dialog class="lightbox" aria-label="Screenshot viewer"><button class="close" aria-label="Close screenshot">×</button><button class="previous" aria-label="Previous screenshot">←</button><img alt=""><button class="next" aria-label="Next screenshot">→</button><p class="image-count" aria-live="polite"></p></dialog>'''
+  (PUBLIC_DIR/'apps'/f'{a["slug"]}.html').write_text(shell(a['name'],a['description'],body,'../','<script src="../showroom.js" defer></script><script src="../glass.js" defer></script>',a))
 if __name__=='__main__':
  build()
  import runpy

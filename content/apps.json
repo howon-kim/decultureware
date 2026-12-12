@@ -11,7 +11,7 @@
       "Find cards by name, company, or note",
       "Share a vCard and sync with iCloud"
     ],
-    "color": "#efe2bc",
+    "color": "#ffc53a",
     "id": 6836919105,
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/26/e7/d3/26e7d38f-1648-ce11-903f-c2c5c9bb0746/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.png",
     "url": "https://apps.apple.com/us/app/id6836919105",
@@ -21,13 +21,23 @@
     "support_links": {
       "Contact & support ↗": "apps/bananabook/contact.html",
       "Privacy policy ↗": "apps/bananabook/privacy.html"
-    }
+    },
+    "ink": "#2b1d00",
+    "dark_color": "#402800",
+    "dark_ink": "#ffc53a",
+    "phrase": [
+      "flip through",
+      "business cards,"
+    ]
   },
   {
     "slug": "bananacal",
     "name": "BananaCal",
     "platform": "mac",
-    "platforms": ["mac", "mobile"],
+    "platforms": [
+      "mac",
+      "mobile"
+    ],
     "category": "Calendar",
     "tagline": "A little more room for your day.",
     "description": "Your calendar, reminders, weather, and world clocks. Together in your Mac’s menu bar, and on iPhone and iPad with widgets and Live Activities.",
@@ -36,10 +46,17 @@
       "Events and reminders, together",
       "Weather and world clocks"
     ],
-    "color": "#f1df88",
+    "color": "#ffe58a",
     "id": 6759227522,
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a5/9d/e8/a59de8f2-18df-d2c0-056e-e3d35fbd6eb3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
-    "url": "https://apps.apple.com/us/app/id6759227522"
+    "url": "https://apps.apple.com/us/app/id6759227522",
+    "ink": "#2b2100",
+    "dark_color": "#33290a",
+    "dark_ink": "#ffe58a",
+    "phrase": [
+      "Plan your",
+      "day,"
+    ]
   },
   {
     "slug": "bananasnap",
@@ -53,10 +70,18 @@
       "Find captures by date or app",
       "Copy text straight from images"
     ],
-    "color": "#eadba9",
+    "color": "#ffe100",
     "id": 6812689057,
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/08/a1/db/08a1db96-79b3-fcc9-2042-aa3e5edcd644/BananaSnapFrame-0-0-85-220-0-0-5-0-2x.png/512x512bb.png",
-    "url": "https://apps.apple.com/us/app/id6812689057"
+    "url": "https://apps.apple.com/us/app/id6812689057",
+    "ink": "#1d1a00",
+    "dark_color": "#211e00",
+    "dark_ink": "#ffe100",
+    "phrase": [
+      "save",
+      "screenshots,"
+    ],
+    "icon_zoom": 1.25
   },
   {
     "slug": "bananashell",
@@ -70,15 +95,107 @@
       "Up to 16 terminals on one page",
       "A terminal from the notch, anywhere"
     ],
-    "color": "#e3e4c6",
+    "color": "#0c1742",
     "icon": "bananashell/images/icon-160.png",
     "screenshots": [
-      {"src": "bananashell/images/screenshot-1600.png", "width": 1600, "height": 956},
-      {"src": "bananashell/images/notch-1400.png", "width": 1400, "height": 868}
+      {
+        "src": "bananashell/images/screenshot-1600.png",
+        "width": 1600,
+        "height": 956
+      },
+      {
+        "src": "bananashell/images/notch-1400.png",
+        "width": 1400,
+        "height": 868
+      }
     ],
     "download": "https://github.com/howon-kim/bananaShell/releases/latest",
     "source": "https://github.com/howon-kim/bananaShell",
-    "install": "brew install --cask howon-kim/tap/bananashell"
+    "install": "brew install --cask howon-kim/tap/bananashell",
+    "ink": "#fff3c4",
+    "dark_color": "#0a1233",
+    "dark_ink": "#fff3c4",
+    "phrase": [
+      "keep",
+      "terminals running,"
+    ],
+    "icon_zoom": 1.26
+  },
+  {
+    "slug": "lingobrowser",
+    "name": "LingoBrowser",
+    "platform": "mobile",
+    "category": "Video translation",
+    "tagline": "Translation that stays with the picture.",
+    "description": "A browser that translates speech as you watch. Read the original and the translation together while a lecture, news report, or film plays. Speech recognition and translation happen on your iPhone or iPad.",
+    "features": [
+      "Original and translated subtitles, live",
+      "Subtitles over full-screen video",
+      "Speech and translation stay on your device"
+    ],
+    "color": "#5a55e8",
+    "icon": "lingobrowser/images/icon-160.png",
+    "screenshots": [
+      {
+        "device": "iphone",
+        "src": "lingobrowser/images/iphone-01-captions.webp",
+        "width": 660,
+        "height": 1434
+      },
+      {
+        "device": "iphone",
+        "src": "lingobrowser/images/iphone-02-fullscreen.webp",
+        "width": 660,
+        "height": 1434
+      },
+      {
+        "device": "iphone",
+        "src": "lingobrowser/images/iphone-03-home.webp",
+        "width": 660,
+        "height": 1434
+      },
+      {
+        "device": "iphone",
+        "src": "lingobrowser/images/iphone-04-settings.webp",
+        "width": 660,
+        "height": 1434
+      },
+      {
+        "device": "ipad",
+        "src": "lingobrowser/images/ipad-01-captions.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "device": "ipad",
+        "src": "lingobrowser/images/ipad-02-fullscreen.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "device": "ipad",
+        "src": "lingobrowser/images/ipad-03-home.webp",
+        "width": 960,
+        "height": 1280
+      },
+      {
+        "device": "ipad",
+        "src": "lingobrowser/images/ipad-04-settings.webp",
+        "width": 960,
+        "height": 1280
+      }
+    ],
+    "support_links": {
+      "Contact & support ↗": "apps/lingobrowser/contact.html",
+      "Privacy policy ↗": "apps/lingobrowser/privacy.html"
+    },
+    "ink": "#ffffff",
+    "dark_color": "#211e66",
+    "dark_ink": "#e4e2ff",
+    "phrase": [
+      "translate",
+      "videos,"
+    ]
   },
   {
     "slug": "aftermove",
@@ -92,10 +209,17 @@
       "Explore your workout timeline",
       "Create photos and videos to share"
     ],
-    "color": "#e5d9d0",
+    "color": "#0c2138",
     "id": 6815123027,
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5d/8b/b9/5d8bb9a5-3fb8-db31-e6f9-1d14878962e6/habitTracker-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
-    "url": "https://apps.apple.com/us/app/aftermove/id6815123027"
+    "url": "https://apps.apple.com/us/app/aftermove/id6815123027",
+    "ink": "#dffbe9",
+    "dark_color": "#0a1a2c",
+    "dark_ink": "#dffbe9",
+    "phrase": [
+      "relive",
+      "workouts,"
+    ]
   },
   {
     "slug": "baytransit",
@@ -109,10 +233,17 @@
       "See real-time departures",
       "Keep up with service alerts"
     ],
-    "color": "#cddfeb",
+    "color": "#ef5b36",
     "id": 1644622451,
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1f/8b/c2/1f8bc2db-d74e-7b4a-5e63-d0fd4bfa9501/BayTransit-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
-    "url": "https://apps.apple.com/us/app/id1644622451"
+    "url": "https://apps.apple.com/us/app/id1644622451",
+    "ink": "#ffffff",
+    "dark_color": "#571a0a",
+    "dark_ink": "#ffe3da",
+    "phrase": [
+      "catch",
+      "the train,"
+    ]
   },
   {
     "slug": "habitplate",
@@ -126,10 +257,17 @@
       "Analyze meals with a photo",
       "Track macros and meal history"
     ],
-    "color": "#dfd9eb",
+    "color": "#e71e2d",
     "id": 6753604162,
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/97/fa/7f/97fa7f0e-2cab-b881-74f4-ad433fc13c3c/AppIcon-0-0-1x_U007ephone-0-1-sRGB-85-220.png/512x512bb.jpg",
-    "url": "https://apps.apple.com/us/app/id6753604162"
+    "url": "https://apps.apple.com/us/app/id6753604162",
+    "ink": "#ffffff",
+    "dark_color": "#4d0a10",
+    "dark_ink": "#ffe0e1",
+    "phrase": [
+      "log",
+      "meals,"
+    ]
   },
   {
     "slug": "wyr",
@@ -143,10 +281,17 @@
       "Browse by city and time",
       "Import workouts from Apple Health"
     ],
-    "color": "#d6e3d3",
+    "color": "#2b76d0",
     "id": 6754036352,
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c4/97/75/c4977536-dd24-b128-0e62-20fb99a137ff/AppIcon-0-0-1x_U007ephone-0-1-sRGB-85-220.png/512x512bb.jpg",
-    "url": "https://apps.apple.com/us/app/id6754036352"
+    "url": "https://apps.apple.com/us/app/id6754036352",
+    "ink": "#ffffff",
+    "dark_color": "#0d2c52",
+    "dark_ink": "#dcebff",
+    "phrase": [
+      "map",
+      "your runs,"
+    ]
   },
   {
     "slug": "workone",
@@ -160,9 +305,16 @@
       "Calculate overtime and wages",
       "Manage multiple companies"
     ],
-    "color": "#efdbcb",
+    "color": "#ecebe6",
     "id": 6502869186,
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/39/93/92/399392dc-09f4-5c0e-4497-f833282ef1a5/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
-    "url": "https://apps.apple.com/us/app/id6502869186"
+    "url": "https://apps.apple.com/us/app/id6502869186",
+    "ink": "#111111",
+    "dark_color": "#1d1d1b",
+    "dark_ink": "#ecebe6",
+    "phrase": [
+      "and count",
+      "your hours."
+    ]
   }
 ]

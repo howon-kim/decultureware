@@ -20,6 +20,12 @@ python3 -m http.server 18766 --bind 127.0.0.1 --directory public
 
 The generator writes the English homepage to `public/index.html`, its translations to `public/ko/` and `public/ja/`, and product pages to each language's `apps/` directory. The public URLs remain `/`, `/ko/` and `/ja/`. Commit changes to the content and regenerated public pages together.
 
+## Home page and app colors
+
+Each app in `content/apps.json` has a panel color (`color`), a text color on it (`ink`), their dark mode counterparts (`dark_color`, `dark_ink`), the words around its icon in the opening sentence (`phrase`), and `icon_zoom` when the icon image has a transparent margin. App pages and support pages use the same colors.
+
+`public/home.js` runs the dock. `public/glass.js` draws the refracting glass of the dock and of the gallery arrows on app pages with WebGL 2, so it works in Safari, where `backdrop-filter` cannot take an SVG lens. Both fall back to a plain blur without WebGL 2.
+
 ## Languages and support
 
 Korean showroom copy lives in `content/locales/ko.json`. Japanese showroom, support and policy translations live in `content/locales/ja.json`, `content/locales/ja-contact.json` and `content/locales/ja-policies.json`. Rebuild the showroom after editing translations to update the pages and language links.
@@ -54,6 +60,8 @@ python3 -m http.server 18766 --bind 127.0.0.1 --directory dist
 
 `public/404.html` handles missing URLs. `public/_redirects` sends retired page URLs to their current pages. `public/_headers` sets the Content Security Policy, HTTPS and browser permission policies, cache rules, and search indexing restrictions for Cloudflare deployment URLs. The site serves scripts and fonts locally and loads App Store images from Apple's CDN.
 
-Stylesheet and script URLs include content hashes so returning visitors receive updated assets. The self-hosted SUIT font has a versioned filename and a one-year cache lifetime. When updating it, update its references and keep its SIL Open Font License in `public/assets/fonts/`. [Official SUIT distribution](https://github.com/sun-typeface/SUIT/tree/2.0.5)
+Stylesheet and script URLs include content hashes so returning visitors receive updated assets. Fonts have versioned filenames and a one-year cache lifetime.
+
+Korean and Latin text uses SUITE. `scripts/build-fonts.py` makes the smaller web copy in `public/assets/fonts/`. It covers the 2,350 common Korean syllables and every character on the site, so run the script again after adding copy with rare characters, and raise the version in the filename. Keep the SIL Open Font License file next to the font. Japanese text uses the visitor's system font.
 
 `dist/` is regenerated on each build and ignored by Git.

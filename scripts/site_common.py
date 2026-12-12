@@ -46,9 +46,10 @@ def screenshot_urls(app, data, device=None):
     device = device or primary_device(app)
     urls = data.get(app["slug"], {}).get(device, [])
     primary = device == primary_device(app)
-    if not urls and primary and app.get("screenshots"):
+    if not urls:
         # Apps outside the App Store ship their own images with known sizes.
-        urls = [shot["src"] for shot in app["screenshots"]]
+        urls = [shot["src"] for shot in app.get("screenshots", [])
+                if shot.get("device", primary_device(app)) == device]
     if not urls and primary and app.get("preview"):
         urls = [app["preview"]]
     if not urls and primary and app["slug"] == "bananasnap":
@@ -63,15 +64,27 @@ def relative(target, source):
 
 def theme_head(base):
     return ('<meta name="color-scheme" content="light dark">'
-            '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f2">'
-            '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191c19">'
+            '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">'
+            '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111">'
             f'<script src="{base}theme.js"></script><link rel="stylesheet" href="{base}theme.css">')
+
+
+def app_colors(app):
+    """Inline values for .app in theme.css, which picks the light or dark pair."""
+    return (f'--bg-light:{app["color"]};--fg-light:{app["ink"]};'
+            f'--bg-dark:{app["dark_color"]};--fg-dark:{app["dark_ink"]}')
+
+
+def site_header(base):
+    return (f'<header class="header wrap"><a class="brand-mark" href="{base}index.html" aria-label="Design Culture Software home">dcw.</a>'
+            f'<nav aria-label="Main navigation"><a class="wide" href="{base}index.html#apps">Apps</a><a href="{base}index.html#support">Support</a>'
+            '<a class="wide" href="mailto:feedback@decultureware.com">Say hello</a></nav></header>')
 
 
 def version_public_assets():
     """Changing CSS/JS changes its URL, including for browsers with an old cache."""
     versions = {name: hashlib.sha256((PUBLIC_DIR / name).read_bytes()).hexdigest()[:12]
-                for name in ('showroom.css', 'subpage.css', 'showroom.js', 'type-lens.css', 'type-lens.js',
+                for name in ('showroom.css', 'home.css', 'subpage.css', 'showroom.js', 'home.js', 'glass.js',
                              'theme.css', 'theme.js')}
 
     def replace(match):

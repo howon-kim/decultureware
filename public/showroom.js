@@ -1,64 +1,25 @@
 'use strict';
-const collection = document.getElementById('apps');
-
-if (collection) {
-    const platforms = collection.querySelectorAll('[data-filter-platform]');
-    const purposes = collection.querySelectorAll('[data-filter-purpose]');
-    const cards = collection.querySelectorAll('.app-card');
-    const empty = collection.querySelector('.empty-apps');
-    const status = collection.querySelector('#filter-status');
-    const countLabels = {
-        en: count => `${count} ${count === 1 ? 'app' : 'apps'} shown`,
-        ko: count => `앱 ${count}개 표시 중`,
-        ja: count => `${count}件のアプリを表示中`
-    };
-    const countLabel = countLabels[document.documentElement.lang] || countLabels.en;
-    let platform = 'all';
-    let purpose = 'all';
-
-    function updateApps() {
-        let count = 0;
-        cards.forEach(card => {
-            const matchesPlatform = platform === 'all' || card.dataset.platform.split(' ').includes(platform);
-            const matchesPurpose = purpose === 'all' || card.dataset.category === purpose;
-            card.hidden = !matchesPlatform || !matchesPurpose;
-            if (!card.hidden) count++;
+(() => {
+    // Arrows move one screenshot at a time, and go away when there is nothing more that way.
+    for (const strip of document.querySelectorAll('.strip')) {
+        const row = strip.querySelector('.screenshots'), [back, on] = strip.querySelectorAll('.arrow');
+        const update = () => {
+            back.disabled = row.scrollLeft < 2;
+            on.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 2;
+        };
+        for (const arrow of [back, on]) arrow.addEventListener('click', () => {
+            const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+            row.scrollBy({left: Number(arrow.dataset.step) * (row.firstElementChild.offsetWidth + gap),
+                behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
         });
-        platforms.forEach(button => {
-            button.setAttribute('aria-pressed', String(button.dataset.filterPlatform === platform));
-        });
-        purposes.forEach(button => {
-            button.setAttribute('aria-pressed', String(button.dataset.filterPurpose === purpose));
-        });
-        empty.hidden = count !== 0;
-        status.textContent = countLabel(count);
+        row.addEventListener('scroll', update, {passive: true});
+        new ResizeObserver(update).observe(row);
+        update();
     }
 
-    platforms.forEach(button => button.addEventListener('click', () => {
-        platform = button.dataset.filterPlatform;
-        updateApps();
-    }));
-    purposes.forEach(button => button.addEventListener('click', () => {
-        purpose = button.dataset.filterPurpose;
-        updateApps();
-    }));
-    collection.querySelector('[data-clear-filters]').addEventListener('click', () => {
-        platform = purpose = 'all';
-        updateApps();
-        platforms[0].focus();
-    });
-    collection.querySelectorAll('[data-app-filters]').forEach(group => { group.hidden = false; });
-}
-
-const deviceButtons = document.querySelectorAll('[data-device]');
-deviceButtons.forEach(button => button.addEventListener('click', () => {
-    deviceButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    document.querySelectorAll('[data-gallery]').forEach(gallery => {
-        gallery.hidden = gallery.dataset.gallery !== button.dataset.device;
-    });
-}));
-const dialog = document.querySelector('.lightbox');
-if (dialog) {
+    // The viewer pages through the opening screenshots and the rest of that device's gallery.
+    const dialog = document.querySelector('.lightbox');
+    if (!dialog) return;
     let images = [], current = 0, opener;
     const image = dialog.querySelector('img');
     const show = () => {
@@ -69,8 +30,10 @@ if (dialog) {
     const next = direction => { current = (current + direction + images.length) % images.length; show(); };
     document.querySelectorAll('.screenshot').forEach(button => button.addEventListener('click', () => {
         opener = button;
-        images = [...button.closest('.screenshots').querySelectorAll('img')];
+        const {gallery, lead} = button.parentElement.dataset, device = gallery || lead;
+        images = [...document.querySelectorAll(`[data-lead="${device}"] img, [data-gallery="${device}"] img`)];
         current = images.indexOf(button.querySelector('img'));
+        dialog.querySelectorAll('.previous, .next').forEach(arrow => { arrow.hidden = images.length < 2; });
         show(); dialog.showModal(); document.body.style.overflow = 'hidden';
     }));
     dialog.querySelector('.close').addEventListener('click', () => dialog.close());
@@ -81,4 +44,4 @@ if (dialog) {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); next(event.key === 'ArrowLeft' ? -1 : 1); }
     });
     dialog.addEventListener('close', () => { document.body.style.overflow = ''; opener?.focus(); });
-}
+})();

@@ -7,12 +7,9 @@ import sys
 from site_common import PUBLIC_DIR, ROOT, load_apps
 
 OUTPUT = ROOT / 'dist'
-PUBLIC_FILES = ('index.html', '404.html', 'showroom.css', 'showroom.js', 'subpage.css',
-                'theme.css', 'theme.js',
-                'type-lens.css', 'type-lens.js', 'assets/fonts/DCW-Pixel-v1.woff2',
-                'assets/type/culture-dancheong.webp',
-                '_headers', '_redirects', 'assets/fonts/SUIT-Variable-v2.0.5.woff2',
-                'assets/fonts/SUIT-LICENSE.txt')
+PUBLIC_FILES = ('index.html', '404.html', 'theme.css', 'theme.js', 'showroom.css', 'showroom.js',
+                'home.css', 'home.js', 'glass.js', 'subpage.css', '_headers', '_redirects',
+                'assets/fonts/DCW-Suite-v1.woff2', 'assets/fonts/SUITE-LICENSE.txt')
 PUBLIC_EXTENSIONS = {'.html', '.css', '.js', '.png', '.jpg', '.jpeg', '.webp', '.avif',
                      '.gif', '.svg', '.ico', '.woff', '.woff2', '.ttf'}
 

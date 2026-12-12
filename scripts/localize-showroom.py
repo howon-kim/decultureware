@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 
-from site_common import CONTENT_DIR, PUBLIC_DIR, load_apps, read_json, relative
+from site_common import CONTENT_DIR, PUBLIC_DIR, app_colors, load_apps, read_json, relative
 
 APPS = load_apps()
 LOCALIZED_STORE_URLS = {app['url']: app['localized_urls'] for app in APPS if 'localized_urls' in app}
@@ -59,6 +59,14 @@ def strip_languages(document):
     document = re.sub(r'<span class="language-switch"[^>]*>.*?</span>(?=\s*</nav>)',
                       '', document, count=1, flags=re.S)
     return re.sub(r'<link rel="alternate" hreflang="(?:en|ko|ja|x-default)" href="[^"]*">', '', document)
+
+
+def paint(document, page):
+    """Give an app's support pages the same colour as its panel on the home page."""
+    app = next((app for app in APPS if app['slug'] == page.parts[0]), None)
+    if not app:
+        return document
+    return re.sub(r'<body[^>]*>', f'<body class="app" style="{app_colors(app)}">', document, count=1)
 
 
 def add_languages(document, page, lang):
@@ -137,7 +145,7 @@ def build():
     contact = japanese | read_json(CONTENT_DIR / 'locales/ja-contact.json')
     policies = japanese | read_json(CONTENT_DIR / 'locales/ja-policies.json')
     for page in PAGES:
-        original = strip_languages((PUBLIC_DIR / page).read_text())
+        original = paint(strip_languages((PUBLIC_DIR / page).read_text()), page)
         for lang, pages in EDITIONS.items():
             if page not in pages:
                 continue
@@ -146,7 +154,7 @@ def build():
                 document = original
             elif lang == 'ko' and page == FEEDBACK:
                 # The Korean contact page has its own copy in build-feedback.py.
-                document = strip_languages(dest.read_text())
+                document = paint(strip_languages(dest.read_text()), page)
             else:
                 catalog = korean if lang == 'ko' else japanese
                 if lang == 'ja' and page in SUPPORT:

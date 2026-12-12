@@ -7,8 +7,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000
 
-# Versioned font can be reused across visits without revalidation.
-/assets/fonts/SUIT-Variable-v2.0.5.woff2
+# Versioned fonts can be reused across visits without revalidation.
+/assets/fonts/DCW-Suite-v1.woff2
   Cache-Control: public, max-age=31536000, immutable
 
 # HTML refers to these with content-version queries to invalidate older caches.
@@ -17,6 +17,12 @@
 /subpage.css
   Cache-Control: public, max-age=0, must-revalidate
 /showroom.js
+  Cache-Control: public, max-age=0, must-revalidate
+/home.css
+  Cache-Control: public, max-age=0, must-revalidate
+/home.js
+  Cache-Control: public, max-age=0, must-revalidate
+/glass.js
   Cache-Control: public, max-age=0, must-revalidate
 
 # Search engines should index the custom domain, not deployment copies.
