@@ -1,0 +1,37 @@
+name: Refresh App Store images
+
+on:
+  schedule:
+    - cron: '17 0 * * 1' # Mondays, 9:17 a.m. in Korea
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-app-store
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Fetch current screenshots and icons
+        run: python3 scripts/update-app-store-screenshots.py
+      - name: Check that the deployment still builds
+        run: python3 scripts/build-cloudflare.py
+      - name: Publish changes
+        run: |
+          git add content public
+          if git diff --cached --quiet; then
+            echo 'Nothing changed.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh App Store screenshots and icons'
+          git push
