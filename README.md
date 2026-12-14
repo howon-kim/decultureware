@@ -64,4 +64,6 @@ Stylesheet and script URLs include content hashes so returning visitors receive 
 
 Korean and Latin text uses SUITE. `scripts/build-fonts.py` makes the smaller web copy in `public/assets/fonts/`. It covers the 2,350 common Korean syllables and every character on the site, so run the script again after adding copy with rare characters, and raise the version in the filename. Keep the SIL Open Font License file next to the font. Japanese text uses the visitor's system font.
 
+`scripts/build-icons.py` draws `public/favicon.ico` and `public/apple-touch-icon.png` from the same font. Browsers find both at the site root without a link in each page.
+
 `dist/` is regenerated on each build and ignored by Git.
