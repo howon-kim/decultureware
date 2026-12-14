@@ -38,7 +38,7 @@ English support and policy pages live under `public/<app>/`. The localizer uses 
 python3 scripts/update-app-store-screenshots.py
 ```
 
-The refresh saves public App Store screenshot URLs in `content/app-store-screenshots.js`, updates changed icons in `content/apps.json`, and rebuilds the showroom. The default storefront is the US. Pass `--country kr` for South Korea. Unavailable apps keep their saved URLs. BananaCal's Mac screenshots come from its App Store page, because Apple's lookup API leaves them out. bananaShell and LingoBrowser use images in `public/`, so the refresh doesn't touch them.
+The refresh saves public App Store screenshot URLs in `content/app-store-screenshots.js`, updates changed icons in `content/apps.json`, and rebuilds the showroom. The default storefront is the US. Pass `--country kr` for South Korea. Unavailable apps keep their saved URLs. BananaCal's Mac screenshots come from its App Store page, because Apple's lookup API leaves them out. bananaShell and LingoBrowser use images in `public/`, so the refresh doesn't touch them. LingoBrowser's English images are in `public/lingobrowser/images/en/`; a file with the same name in `ko/` or `ja/` replaces it on that language's pages.
 
 `.github/workflows/refresh-app-store.yml` runs the refresh every Monday at 9:17 a.m. Korean time and pushes any change to `main`, which deploys it. Start it by hand from the Actions tab or with `gh workflow run refresh-app-store.yml`. GitHub turns the schedule off after 60 days without activity in a public repository and emails first; re-enable it in the Actions tab.
 

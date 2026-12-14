@@ -109,6 +109,10 @@ class LocalizedHTML(HTMLParser):
         target = Path(os.path.normpath(self.page.parent / url.path))
         if target in EDITIONS[self.lang]:
             target = location(target, self.lang)
+        # Images in images/en/ can have a translated copy in images/<lang>/.
+        image = Path(target.as_posix().replace('/images/en/', f'/images/{self.lang}/'))
+        if image != target and (PUBLIC_DIR / image).is_file():
+            target = image
         return url._replace(path=relative(target, location(self.page, self.lang))).geturl()
 
     def handle_starttag(self, tag, attrs):

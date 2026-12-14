@@ -138,49 +138,37 @@
     "screenshots": [
       {
         "device": "iphone",
-        "src": "lingobrowser/images/iphone-01-captions.webp",
+        "src": "lingobrowser/images/en/iphone-01-captions.webp",
         "width": 660,
         "height": 1434
       },
       {
         "device": "iphone",
-        "src": "lingobrowser/images/iphone-02-fullscreen.webp",
+        "src": "lingobrowser/images/en/iphone-02-fullscreen.webp",
         "width": 660,
         "height": 1434
       },
       {
         "device": "iphone",
-        "src": "lingobrowser/images/iphone-03-home.webp",
-        "width": 660,
-        "height": 1434
-      },
-      {
-        "device": "iphone",
-        "src": "lingobrowser/images/iphone-04-settings.webp",
+        "src": "lingobrowser/images/en/iphone-03-settings.webp",
         "width": 660,
         "height": 1434
       },
       {
         "device": "ipad",
-        "src": "lingobrowser/images/ipad-01-captions.webp",
+        "src": "lingobrowser/images/en/ipad-01-captions.webp",
         "width": 960,
         "height": 1280
       },
       {
         "device": "ipad",
-        "src": "lingobrowser/images/ipad-02-fullscreen.webp",
+        "src": "lingobrowser/images/en/ipad-02-fullscreen.webp",
         "width": 960,
         "height": 1280
       },
       {
         "device": "ipad",
-        "src": "lingobrowser/images/ipad-03-home.webp",
-        "width": 960,
-        "height": 1280
-      },
-      {
-        "device": "ipad",
-        "src": "lingobrowser/images/ipad-04-settings.webp",
+        "src": "lingobrowser/images/en/ipad-03-settings.webp",
         "width": 960,
         "height": 1280
       }
