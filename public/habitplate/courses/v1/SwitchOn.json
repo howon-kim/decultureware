@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "title": "SwitchOn 28-Day Metabolic Reset Protocol",
+    "protocol_id": "SwitchOn_Metabolic_28",
+    "version": "3.0",
+    "author": "Dr. Park Yong-woo",
+    "objective": "Metabolic Reset & Fat Oxidation",
+    "difficulty": "Moderate to High",
+    "total_days": 28
+  },
+  "global_logic": {
+    "hard_restrictions": ["Refined Sugar", "Flour/Refined Carbs", "Alcohol", "Ultra-processed foods"],
+    "hydration": { "target_liters": 2.0, "notes": "On empty stomach" },
+    "activity_layer": { "type": "Walking", "duration_minutes": 60, "frequency": "Daily" }
+  },
+  "phase_definitions": [
+    {
+      "phase_id": "P1_DETOX",
+      "phase_title": "Phase 1: Gut Reset & Detox",
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "caffeine_allowed": false,
+      "fasting_days_count": 0,
+      "meal_logic": {
+        "days_1_3": { "B": "Shake", "L": "Shake", "S": "Shake", "D": "Shake" },
+        "days_4_7": { "B": "Shake", "L": "High-Protein Solid", "S": "Shake", "D": "Shake" }
+      }
+    },
+    {
+      "phase_id": "P2_ADAPTATION",
+      "phase_title": "Phase 2: Intermittent Fasting Intro",
+      "days": [8, 9, 10, 11, 12, 13, 14],
+      "caffeine_allowed": true,
+      "caffeine_limit": "1 cup Black Coffee (AM)",
+      "fasting_days_count": 1,
+      "meal_logic": {
+        "standard": { "B": "Shake", "L": "Low-Carb Solid", "S": "Shake", "D": "No-Carb Protein" },
+        "fasting_day": { "type": "24h", "allowed_fluids": ["Water", "Unsweetened Tea"] }
+      }
+    },
+    {
+      "phase_id": "P3_ACCELERATION",
+      "phase_title": "Phase 3: Deepening Fat Burn",
+      "days": [15, 16, 17, 18, 19, 20, 21],
+      "fasting_days_count": 2,
+      "fasting_type": "Non-consecutive",
+      "meal_logic": {
+        "standard": { "B": "Shake", "L": "Low-Carb Solid", "S": "Shake", "D": "No-Carb Protein" },
+        "bonus": "Post-workout complex carb (Sweet potato/Banana)"
+      }
+    },
+    {
+      "phase_id": "P4_COMPLETION",
+      "phase_title": "Phase 4: Final Push & Completion",
+      "days": [22, 23, 24, 25, 26, 27, 28],
+      "fasting_days_count": 3,
+      "meal_logic": {
+        "standard": "Follow P3 acceleration",
+        "conditional_logic": "If muscle_loss > threshold, revert to P2_ADAPTATION"
+      }
+    }
+  ],
+  "food_library": {
+    "approved_proteins": ["Chicken Breast", "White Fish", "Tofu", "Eggs", "Low-fat Beef", "Boiled Pork"],
+    "approved_veggies": ["Broccoli", "Spinach", "Cabbage", "Mushrooms", "Bok choy", "Cucumber"],
+    "approved_fermented": ["Kimchi", "Sauerkraut"],
+    "supplements": ["Probiotics", "Whey Protein", "Plant-based Protein"]
+  }
+}

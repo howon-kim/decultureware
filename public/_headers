@@ -25,6 +25,11 @@
 /glass.js
   Cache-Control: public, max-age=0, must-revalidate
 
+# HabitPlate course catalog and plans: revalidate via ETag/304 and keep out of search engines.
+/habitplate/courses/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
+
 # Search engines should index the custom domain, not deployment copies.
 https://decultureware.pages.dev/*
   X-Robots-Tag: noindex
