@@ -13,10 +13,11 @@ APPS = load_apps()
 LOCALIZED_STORE_URLS = {app['url']: app['localized_urls'] for app in APPS if 'localized_urls' in app}
 SHOWROOM = [Path('index.html'), *(Path('apps', app['slug'] + '.html') for app in APPS)]
 FEEDBACK = Path('bananacal/contact.html')
+KOREAN_POLICIES = [Path('habitplate/privacy.html')]
 SUPPORT = [Path(app['slug'], name + '.html') for app in APPS if 'support_links' not in app
            for name in ('contact', 'privacy', 'terms')]
 PAGES = SHOWROOM + SUPPORT
-EDITIONS = {'en': set(PAGES), 'ko': set(SHOWROOM + [FEEDBACK]), 'ja': set(PAGES)}
+EDITIONS = {'en': set(PAGES), 'ko': set(SHOWROOM + [FEEDBACK] + KOREAN_POLICIES), 'ja': set(PAGES)}
 LANGUAGE_NAMES = {'en': 'EN', 'ko': '한국어', 'ja': '日本語'}
 LANGUAGE_LABELS = {'en': 'Language', 'ko': '언어 선택', 'ja': '言語を選択'}
 
@@ -145,6 +146,7 @@ class LocalizedHTML(HTMLParser):
 
 def build():
     korean = read_json(CONTENT_DIR / 'locales/ko.json')
+    korean_policies = korean | read_json(CONTENT_DIR / 'locales/ko-policies.json')
     japanese = read_json(CONTENT_DIR / 'locales/ja.json')
     contact = japanese | read_json(CONTENT_DIR / 'locales/ja-contact.json')
     policies = japanese | read_json(CONTENT_DIR / 'locales/ja-policies.json')
@@ -163,6 +165,8 @@ def build():
                 catalog = korean if lang == 'ko' else japanese
                 if lang == 'ja' and page in SUPPORT:
                     catalog = contact if page.name == 'contact.html' else policies
+                elif lang == 'ko' and page in KOREAN_POLICIES:
+                    catalog = korean_policies
                 parser = LocalizedHTML(page, lang, catalog)
                 parser.feed(original)
                 parser.close()

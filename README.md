@@ -28,7 +28,7 @@ Each app in `content/apps.json` has a panel color (`color`), a text color on it 
 
 ## Languages and support
 
-Korean showroom copy lives in `content/locales/ko.json`. Japanese showroom, support and policy translations live in `content/locales/ja.json`, `content/locales/ja-contact.json` and `content/locales/ja-policies.json`. Rebuild the showroom after editing translations to update the pages and language links.
+Korean showroom copy lives in `content/locales/ko.json`. HabitPlate's Korean privacy policy lives in `content/locales/ko-policies.json`. Japanese showroom, support and policy translations live in `content/locales/ja.json`, `content/locales/ja-contact.json` and `content/locales/ja-policies.json`. Rebuild the showroom after editing translations to update the pages and language links.
 
 English support and policy pages live under `public/<app>/`. The localizer uses the English sources to generate the Japanese pages under `public/ja/<app>/`. `scripts/build-feedback.py` generates BananaCal's English and Korean contact pages. Contact links open the visitor's email app with `feedback@decultureware.com` and the product name in the subject.
 

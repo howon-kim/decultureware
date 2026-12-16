@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111"><script src="../theme.js?v=96c6f371a83b"></script><link rel="stylesheet" href="../theme.css?v=e13b99b6b99d">
     <title>Privacy Policy - HabitPlate</title>
     <link rel="preload" href="../assets/fonts/DCW-Suite-v1.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../showroom.css?v=88734776b7f8"><link rel="stylesheet" href="../subpage.css?v=9640be7d3b4a">
-<link rel="alternate" hreflang="en" href="privacy.html"><link rel="alternate" hreflang="ja" href="../ja/habitplate/privacy.html"><link rel="alternate" hreflang="x-default" href="privacy.html"></head>
+<link rel="alternate" hreflang="en" href="privacy.html"><link rel="alternate" hreflang="ko" href="../ko/habitplate/privacy.html"><link rel="alternate" hreflang="ja" href="../ja/habitplate/privacy.html"><link rel="alternate" hreflang="x-default" href="privacy.html"></head>
 <body class="app" style="--bg-light:#e71e2d;--fg-light:#ffffff;--bg-dark:#4d0a10;--fg-dark:#ffe0e1">
     <!-- Navigation -->
-    <a class="skip" href="#main">Skip to content</a><header class="header wrap"><a class="brand-mark" href="../index.html" aria-label="Design Culture Software home">dcw.</a><nav aria-label="Main navigation"><a class="wide" href="../index.html#apps">Apps</a><a href="../index.html#support">Support</a><a class="wide" href="mailto:feedback@decultureware.com">Say hello</a><span class="language-switch" role="group" aria-label="Language"><a href="privacy.html" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="../ja/habitplate/privacy.html" lang="ja" hreflang="ja">日本語</a></span></nav></header>
+    <a class="skip" href="#main">Skip to content</a><header class="header wrap"><a class="brand-mark" href="../index.html" aria-label="Design Culture Software home">dcw.</a><nav aria-label="Main navigation"><a class="wide" href="../index.html#apps">Apps</a><a href="../index.html#support">Support</a><a class="wide" href="mailto:feedback@decultureware.com">Say hello</a><span class="language-switch" role="group" aria-label="Language"><a href="privacy.html" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="../ko/habitplate/privacy.html" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true">/</span><a href="../ja/habitplate/privacy.html" lang="ja" hreflang="ja">日本語</a></span></nav></header>
 
     <div class="wrap support-context"><a class="back" href="../apps/habitplate.html">← HabitPlate</a><nav aria-label="HabitPlate support"><a href="contact.html">Contact & support</a><a href="privacy.html" aria-current="page">Privacy policy</a><a href="terms.html">Terms & conditions</a></nav></div>
     <header class="page-header">
@@ -22,66 +22,114 @@
             <div class="row justify-content-center">
                 <div class="col-lg-8">
                         <div class="policy-content">
-                            <p>This privacy policy applies to the HabitPlate app (hereby referred to as the "Application") for mobile devices, created by Howon Kim (hereby referred to as the "Service Provider"). The Application is available for free with optional paid subscriptions and is provided for use "AS IS".</p>
+                            <p>This policy explains how HabitPlate (the “App”), made by Howon Kim (the “Developer”), handles your information. The App has no accounts and does not ask for your name, email address, or password.</p>
 
-                            <h2>Information Collection and Use</h2>
-                            <p>The Application may process information you choose to provide, including:</p>
+                            <h2>At a glance</h2>
                             <ul>
-                                <li>Meal photos captured with the camera or selected from the photo library</li>
-                                <li>Meal descriptions, nutrition estimates, dietary restrictions, course progress, and meal history</li>
-                                <li>Profile information such as biological sex, age, height, weight, and activity level</li>
-                                <li>Reminder preferences and subscription entitlement status</li>
+                                <li>Your meal records, photos, and body information are stored on your device by default.</li>
+                                <li>When you use an AI feature, the information it needs is sent to the AI providers listed below.</li>
+                                <li>iCloud sync works only if you turn it on, and saves to your own private iCloud.</li>
+                                <li>Information from Apple Health is never used for advertising and never sold.</li>
                             </ul>
-                            <p>Profile information, meal records, course progress, settings, and meal photos are stored locally on your device. The Application does not require an account and does not ask for your name, email address, or password.</p>
-                            <p>The Application does not request or collect your device's precise location. Third-party advertising services may infer an approximate location from standard network information such as your Internet Protocol address.</p>
 
-                            <h2>AI Meal Analysis</h2>
-                            <p>When you request AI meal analysis, the Application sends a resized copy of the selected meal photo and relevant meal context to the Google Gemini API. Google processes this information to return food and nutrition analysis. Do not submit photos containing information you do not want processed by this service.</p>
+                            <h2>Information stored on your device</h2>
                             <ul>
+                                <li>Meal photos, food names, nutrition, meal times, water intake, and weight records</li>
+                                <li>Sex, age, height, weight, activity level, health goals, allergies, and excluded ingredients</li>
+                                <li>Course progress, reminder times, language, and subscription status</li>
+                            </ul>
+                            <p>Deleting a record or the App removes this information from the device. Copies in device backups follow Apple’s backup policies.</p>
+
+                            <h2>AI features</h2>
+                            <p>In versions after 1.5.1, AI features are available only after you consent to data sharing in Settings. Each request sends only what that feature needs.</p>
+                            <ul>
+                                <li>Food analysis: a resized meal photo or the food name you type, meal context such as the time the photo was taken, and your course’s food rules</li>
+                                <li>Meal suggestions: daily nutrition targets, recent meal records, sex, age, height, weight, activity level, allergies, and excluded ingredients</li>
+                                <li>Daily review and weekly report: meal records for the period, daily nutrition targets, and your course</li>
+                                <li>AI courses: sex, age, height, weight, activity level, health goals, meal limits based on the management areas you selected (such as a sugar limit), and daily nutrition targets</li>
+                            </ul>
+                            <p>Sex, age, height, and weight may include values imported from Apple Health. Your blood pressure and glucose readings themselves are not sent to AI providers, but meal limits set with the help of those readings may be sent.</p>
+                            <h3>Who receives it</h3>
+                            <ul>
+                                <li>The Developer’s server, hosted on Cloudflare: checks the request and passes it on.</li>
+                                <li>BizRouter, operated by AI3 in Korea: relays requests to the AI model. Looking up a food by name also uses web search.</li>
+                                <li>Google Gemini: analyzes the photo or text and produces the result.</li>
+                            </ul>
+                            <p>We have turned off storage of request and response content at BizRouter. It keeps billing details such as the model, the amount used, and the time. Google may keep requests for a limited time to detect abuse. See their policies for details.</p>
+                            <ul>
+                                <li><a href="https://bizrouter.ai/privacy" target="_blank" rel="noopener noreferrer">BizRouter Privacy Policy (Korean)</a></li>
                                 <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
                                 <li><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API Additional Terms of Service</a></li>
+                                <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a></li>
                             </ul>
+                            <p>If the provider or AI model changes, the App asks for your consent again.</p>
+                            <h3>What our server stores</h3>
+                            <ul>
+                                <li>AI results, encrypted, so the same request can be answered again</li>
+                                <li>Usage counts and times, to apply daily, weekly, and monthly limits</li>
+                                <li>A pseudonymous identifier derived from Apple’s app purchase information, not linked to your name or email address</li>
+                            </ul>
+                            <p>Results and usage records are deleted automatically after up to 33 days. The photos and original text you send are not stored on our server.</p>
+                            <p>You can withdraw consent in Settings at any time, which stops new transfers. You can keep saving photos and logging meals by hand without AI. AI results are estimates and do not replace medical diagnosis or treatment.</p>
+                            <h3>Version 1.5.1 and earlier</h3>
+                            <p>These versions send the resized meal photo and meal context directly to the Google Gemini API when you request an analysis. They do not use our server or BizRouter, and they do not send information from Apple Health to Google.</p>
 
                             <h2>Apple Health</h2>
-                            <p>If you choose to import information from Apple Health, the Application requests read access to biological sex, date of birth, height, and weight. This information is used on-device to populate your profile and calculate calorie recommendations. Health data is not used for advertising and is not sent to the Gemini API.</p>
-
-                            <h2>Third Party Access</h2>
-                            <p>The Application uses third-party services to provide AI analysis, advertising, subscriptions, and course downloads. These providers may receive information necessary to provide their services, including meal-analysis requests, device and advertising information, purchase entitlement status, Internet Protocol address, and standard network request details.</p>
-                            <p>These services have their own privacy policies:</p>
+                            <p>The App reads and writes only the items you allow.</p>
                             <ul>
-                                <li><a href="https://support.google.com/admob/answer/6128543?hl=en" target="_blank" rel="noopener noreferrer">AdMob</a></li>
-                                <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Gemini API</a></li>
-                                <li><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple StoreKit</a></li>
-                                <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                                <li>Read: sex, date of birth, height, weight, body mass index, body fat percentage, waist circumference, blood pressure, blood glucose, and dietary nutrition</li>
+                                <li>Write: calories, protein, carbohydrates, fat, sugar, sodium, saturated fat, cholesterol, and fiber for the meals you log</li>
                             </ul>
-                            <p>Google AdMob and its partners may process device information, advertising identifiers, approximate location derived from network information, and ad interaction data to provide, measure, and improve advertising, depending on your device settings and applicable consent choices.</p>
+                            <p>This information is used to calculate your daily nutrition targets and provide meal guidance. It is not used for advertising or marketing and is not shared with advertisers. You can change these permissions in the Health app at any time.</p>
 
-                            <h2>Purchases</h2>
-                            <p>The Application uses Apple's StoreKit to offer and verify auto-renewable subscriptions. Apple processes purchase and payment information. The Application receives product and entitlement status but does not receive your full payment-card details.</p>
+                            <h2>iCloud sync</h2>
+                            <p>Sync is available in versions after 1.5.1. It is off by default and saves the following to your private iCloud database only if you turn it on.</p>
+                            <ul>
+                                <li>Food names, meal photos, nutrition values, meal dates and times, and meal types</li>
+                                <li>Your current standard course and its start date, if you turn on course sync separately</li>
+                            </ul>
+                            <p>The Developer cannot see this information. Turning sync off leaves existing iCloud records in place. To remove them, delete the records in the App while sync is on, or delete the App’s data in your device’s iCloud storage settings.</p>
 
-                            <h2>Opt-Out Rights</h2>
-                            <p>You can choose not to use AI analysis, Apple Health import, notifications, or photo access. Camera, photo library, notification, Health, advertising, and tracking choices can be managed in iOS Settings. You can stop local processing by uninstalling the Application.</p>
+                            <h2>Advertising</h2>
+                            <p>Free users see Google AdMob ads. Pro subscribers do not. Google and its partners may process device information, IP address and the approximate location inferred from it, an advertising identifier where permitted, and ad interactions.</p>
+                            <p>In versions after 1.5.1, the App asks for consent before loading any ad in regions that require it, such as Europe. In those regions you can change your choice under “Ad privacy choices” in Settings. When you watch an ad to earn an analysis, a single-use code passes between Google and our server to confirm the reward.</p>
+                            <ul>
+                                <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses information in advertising</a></li>
+                            </ul>
 
-                            <h2>Data Retention Policy</h2>
-                            <p>Locally stored information remains on your device until you delete the relevant content or remove the Application. Deleting the Application removes its locally stored data, subject to Apple's normal device backup behavior. Information processed by third-party providers is retained according to their policies.</p>
+                            <h2>Subscriptions and purchases</h2>
+                            <p>Apple processes payments, and the Developer does not receive your card details. In versions after 1.5.1, using AI features sends app purchase and subscription information signed by Apple to our server to confirm your subscription and usage limits.</p>
+                            <ul>
+                                <li><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple Privacy Policy</a></li>
+                            </ul>
+
+                            <h2>Courses</h2>
+                            <p>The App downloads its course list from this website, hosted on Cloudflare. Version 1.5.1 and earlier download it from GitHub. Standard connection information such as your IP address may be processed. Your meal records are not sent.</p>
+
+                            <h2>International transfers</h2>
+                            <p>AI, advertising, and hosting providers may process information outside your country, including in Korea and the United States. Information is encrypted in transit and sent when you request an AI feature. If you do not want this, you can choose not to use AI features.</p>
+
+                            <h2>Your rights</h2>
+                            <p>Depending on where you live, you may ask to access, correct, delete, restrict, or move your information, or object to its processing. Residents of Europe may also complain to their local supervisory authority.</p>
+                            <p>You can edit or delete information on your device in the App. Information on our server is stored under a pseudonym, so it may be difficult to confirm which records are yours. It is deleted within 33 days even without a request.</p>
+                            <p>For residents of Europe, the legal bases are:</p>
+                            <ul>
+                                <li>Health information, AI data sharing, and personalized ads: your consent</li>
+                                <li>Confirming subscriptions and providing features you request: performance of a contract</li>
+                                <li>Managing usage limits and preventing abuse: legitimate interests</li>
+                            </ul>
 
                             <h2>Children</h2>
-                            <p>The Service Provider does not use the Application to knowingly solicit data from or market to children under the age of 13.</p>
-                            <p>The Application is not directed to children under 13. If you are a parent or guardian and believe a child has provided personal information through the Application, contact the Service Provider at <a href="mailto:feedback@decultureware.com">feedback@decultureware.com</a>.</p>
+                            <p>The App is not directed to children under 13. If you learn that a child has provided information through the App, please contact us at the address below.</p>
 
                             <h2>Security</h2>
-                            <p>The Service Provider is concerned about safeguarding the confidentiality of your information. The Service Provider provides physical, electronic, and procedural safeguards to protect information the Service Provider processes and maintains.</p>
+                            <p>Communication with our server is encrypted, and AI results stored on it are encrypted too. No method can guarantee complete security.</p>
 
-                            <h2>Changes</h2>
-                            <p>This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.</p>
+                            <h2>Changes and contact</h2>
+                            <p>When this policy changes, this page and its effective date are updated. For important changes, such as sending information to a new provider, the App will tell you and ask for consent again where needed.</p>
+                            <p><a href="mailto:feedback@decultureware.com">feedback@decultureware.com</a></p>
 
-                            <h2>Your Consent</h2>
-                            <p>By using the Application, you are consenting to the processing of your information as set forth in this Privacy Policy now and as amended by us.</p>
-
-                            <h2>Contact Us</h2>
-                            <p>If you have any questions regarding privacy while using the Application, or have questions about the practices, please contact the Service Provider via email at <a href="mailto:feedback@decultureware.com">feedback@decultureware.com</a>.</p>
-
-                            <p class="effective-date"><strong>Effective Date:</strong> June 12, 2026</p>
+                            <p class="effective-date"><strong>Effective Date:</strong> December 16, 2026</p>
                         </div>
                 </div>
             </div>
