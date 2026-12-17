@@ -27,12 +27,11 @@ window.appStoreScreenshots = {
   },
   "habitplate": {
     "iphone": [
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2d/d1/3b/2dd13b75-d31b-7701-06ac-ea665765da4e/01-snap.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5e/cd/f9/5ecdf947-dfa0-3495-7009-e89cc9b485ac/04-day.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/45/38/09/453809bf-0c8d-ec1f-a1db-c62e9f708dec/05-macros.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a8/2c/8c/a82c8ce3-0392-54d9-3a61-c59f166e6a90/03-plans.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f2/1b/6e/f21b6ebd-6b2c-addd-2f18-330c88737d6a/02-streak.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/04/bc/b0/04bcb077-a9b1-ee77-9efe-8856de365784/06-body.png/320x480bb.jpg"
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/23/7c/83/237c83c6-e065-e3c8-36f7-6ebe19bd4991/01-plate.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/54/98/53/549853d0-810b-b533-ab09-7cb734acbb5e/02-size.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0d/18/a7/0d18a774-9270-536b-4643-9e7d180c0ee7/03-search.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/85/2d/2b/852d2b53-392c-df0f-4cc9-a1e0dcf92966/04-course.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/df/6c/db/df6cdb57-6ebf-29f1-7e11-11074718fec3/05-calendar.png/320x480bb.jpg"
     ]
   },
   "wyr": {
@@ -64,19 +63,19 @@ window.appStoreScreenshots = {
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bd/8b/da/bd8bdaed-d93c-2920-866e-e30f86910ddd/07-reminders.png/800x500bb.jpg"
     ],
     "iphone": [
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fc/6d/7e/fc6d7ed8-8844-bdba-7624-76bb8a41d32d/01-agenda.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7c/2a/3b/7c2a3bff-5aa4-36ae-a93e-552029d504a6/02-month.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/77/82/77/77827793-1944-cbb7-1b8f-3842afb48a5d/03-new.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/44/d5/d2/44d5d206-9eac-19a1-f4f0-6349845add31/04-widgets.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/62/af/dc/62afdc18-a824-ecd5-8a2f-1561a358c494/05-detail.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7b/c5/e0/7bc5e00f-66f2-8d05-7bb8-3009d58f5609/06-fullmonth.png/320x480bb.jpg"
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f9/f9/f3/f9f9f336-f0b8-972a-667a-823ae6662bf6/01-today.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e6/af/67/e6af6742-6e01-4689-51e6-b4bc33876945/02-island.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/96/27/40962730-8cf8-1c97-b3fc-08277fdb607f/03-timeline.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/52/ea/d7/52ead70a-64fc-def6-fdc4-a1749462ce8c/04-new.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b7/e3/e6/b7e3e646-3269-7abf-da90-6e47dc4fcf61/05-cards.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/74/4b/fb/744bfb15-cf79-fd90-fdb6-ddf6d48cc43f/06-widgets.png/320x480bb.jpg"
     ],
     "ipad": [
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0f/64/77/0f64771a-2bef-655c-38c9-8e347da58504/01-fullmonth.png/360x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ae/fb/af/aefbaf29-f4b3-0913-f44f-5dc47795bca7/02-timeline.png/360x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/8a/23/ed8a2389-bc4c-c25e-a83b-82280ec90bb0/03-detail.png/360x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/19/3c/52/193c52c0-1488-bfa1-11b2-360db135f478/04-new.png/360x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ca/9c/76/ca9c7690-439f-006a-1741-51e929decb6b/05-widgets.png/360x480bb.jpg"
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9c/b0/a4/9cb0a418-b9c9-2417-6dd4-1c94bfea52c1/01-today.png/360x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1c/3d/6b/1c3d6bee-857a-3d7e-35a2-b396ec9b80e4/02-timeline.png/360x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a5/45/b4/a545b424-b489-0c79-b78c-03e379631546/03-new.png/360x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/54/cd/19/54cd19ca-454a-91c1-3c43-5e2edf61f977/04-cards.png/360x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8e/a2/d4/8ea2d43e-b600-5b34-135c-70c4516d7c6a/05-widgets.png/360x480bb.jpg"
     ]
   },
   "aftermove": {
