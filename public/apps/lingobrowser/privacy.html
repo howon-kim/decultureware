@@ -22,9 +22,13 @@
         <section id="ko" lang="ko" aria-label="개인정보 처리방침">
           <h2>개인정보 처리방침</h2>
           <h3>영상 오디오와 자막</h3>
-          <p>Howon Kim이 개발한 LingoBrowser는 번역을 시작하면 iOS 화면 공유 또는 화면 캡처 기능으로 앱에서 재생 중인 오디오를 받습니다. 화면 영상 프레임과 마이크 입력은 처리하지 않고 바로 버립니다. 음성 인식과 번역은 모두 기기에서 처리하며, 오디오와 자막은 개발자나 외부 AI 서버로 전송되지 않습니다. 자막은 앱을 사용하는 동안 최근 80개 문장까지만 메모리에 보관하고 파일로 저장하지 않습니다. 번역 음성 듣기를 켜면 기기의 음성으로 번역문을 읽습니다.</p>
+          <p>Howon Kim이 개발한 LingoBrowser는 번역을 시작하면 iOS 화면 공유 또는 화면 캡처 기능으로 앱에서 재생 중인 오디오를 받습니다. 이때 함께 전달되는 화면 영상 프레임과 마이크 입력은 처리하지 않고 바로 버립니다. 음성 인식과 번역은 모두 기기에서 처리하며, 오디오와 자막은 개발자나 외부 AI 서버로 전송되지 않습니다. 자막은 앱을 사용하는 동안 최근 80개 문장까지만 메모리에 보관하고 파일로 저장하지 않습니다. 번역 음성 듣기를 켜면 기기의 음성으로 번역문을 읽습니다.</p>
+          <h3>영상 속 글자 번역</h3>
+          <p>영상 속 글자 번역을 켜면 웹페이지에 표시된 영상 장면을 기기에서 읽어 글자를 인식하고 번역합니다. 장면은 처리하는 동안만 메모리에 두며, 저장하거나 전송하지 않습니다.</p>
+          <h3>내 영상</h3>
+          <p>내 영상에서 직접 고른 영상의 소리는 기기에서만 받아쓰고 번역합니다. 사진에서 고른 영상의 임시 복사본과 내보내기용 자막 파일은 앱의 임시 폴더에 두고 화면을 닫을 때 지웁니다. 앱이 강제로 종료되면 다음에 이 화면을 열 때 지웁니다. 자막 파일은 사용자가 내보낼 때만 앱 밖으로 전달됩니다.</p>
           <h3>모델 다운로드</h3>
-          <p>Apple의 음성 인식·번역 언어 모델은 iOS가 내려받고 관리합니다. 이 과정에서 오디오나 자막은 전송되지 않습니다.</p>
+          <p>Apple의 음성 인식·번역 언어 모델은 iOS가 내려받고 관리합니다. 화자 구분이나 배경음 억제를 켜고 번역을 시작하면 필요한 모델을 Hugging Face에서 내려받아 기기에 저장합니다. 이때 Hugging Face는 일반적인 웹 요청처럼 기기의 IP 주소와 요청한 모델 정보를 받을 수 있습니다. 화자 구분은 기기에서만 처리하며, 모델을 내려받을 때 오디오나 자막은 전송되지 않습니다.</p>
           <h3>오늘의 사진</h3>
           <p>홈 화면의 오늘의 사진은 Wikimedia에서 내려받아 기기에 저장합니다. 이때 Wikimedia는 일반적인 웹 요청처럼 기기의 IP 주소와 요청한 사진 정보를 받을 수 있습니다. 이 요청에는 쿠키, 방문 기록, 오디오, 자막이 포함되지 않습니다.</p>
           <h3>웹 브라우징</h3>
@@ -33,14 +37,18 @@
           <p>LingoBrowser에는 광고나 제3자 분석 SDK가 없으며, 개발자는 방문 기록, 오디오, 자막, 사용 기록을 수집하지 않습니다. 앱을 삭제하면 기기에 저장된 방문 기록, 즐겨찾기, 설정, 오늘의 사진이 함께 삭제됩니다. 기기 백업을 켠 경우 앱 데이터는 iCloud 또는 컴퓨터 백업에 포함될 수 있습니다. 지원 이메일을 보내면 개발자는 회신을 위해 발신 주소와 문의 내용을 처리합니다. 개인정보 문의와 지원 메일 삭제 요청은 아래 주소로 보내 주세요.</p>
           <p><a href="mailto:feedback@decultureware.com?subject=LingoBrowser%20privacy">feedback@decultureware.com</a></p>
           <p><a href="https://www.apple.com/kr/legal/privacy/">Apple 개인정보 처리방침</a></p>
-          <p>시행일 2026년 12월 14일</p>
+          <p>시행일 2026년 12월 21일</p>
         </section>
         <section id="en" lang="en" aria-label="Privacy policy">
           <h2>Privacy policy</h2>
           <h3>Video audio and subtitles</h3>
-          <p>When you start translation, LingoBrowser, developed by Howon Kim, receives the audio playing in the app through iOS screen sharing or screen capture. Screen video frames and microphone input are discarded without being processed. Speech recognition and translation happen entirely on your device. Audio and subtitles are never sent to the developer or to any external AI server. While you use the app, it keeps only the 80 most recent subtitle lines in memory and never saves them to a file. If you turn on spoken translation, your device’s voice reads the translation aloud.</p>
+          <p>When you start translation, LingoBrowser, developed by Howon Kim, receives the audio playing in the app through iOS screen sharing or screen capture. Screen video frames and microphone input that arrive with it are discarded without being processed. Speech recognition and translation happen entirely on your device. Audio and subtitles are never sent to the developer or to any external AI server. While you use the app, it keeps only the 80 most recent subtitle lines in memory and never saves them to a file. If you turn on spoken translation, your device’s voice reads the translation aloud.</p>
+          <h3>Text in video</h3>
+          <p>When you turn on translation of text in video, LingoBrowser reads the video picture shown on the web page to recognize and translate its text on your device. Pictures are kept in memory only while being processed and are never saved or sent.</p>
+          <h3>My videos</h3>
+          <p>The sound of videos you choose in My videos is transcribed and translated only on your device. Temporary copies of videos chosen from Photos and subtitle files prepared for export are kept in the app’s temporary folder and deleted when you close the screen, or the next time you open it if the app was forced to quit. Subtitle files leave the app only when you export them.</p>
           <h3>Model downloads</h3>
-          <p>iOS downloads and manages Apple’s speech recognition and translation language models. No audio or subtitles are sent.</p>
+          <p>iOS downloads and manages Apple’s speech recognition and translation language models. If you turn on speaker identification or background noise reduction and start translation, LingoBrowser downloads the models it needs from Hugging Face and stores them on your device. As with any web request, Hugging Face may receive your device’s IP address and the model requested. Speakers are identified only on your device, and no audio or subtitles are sent when models are downloaded.</p>
           <h3>Photo of the day</h3>
           <p>LingoBrowser downloads the home screen’s photo of the day from Wikimedia and stores it on your device. As with any web request, Wikimedia may receive your device’s IP address and the photo requested. The request includes no cookies, browsing history, audio or subtitles.</p>
           <h3>Web browsing</h3>
@@ -49,7 +57,7 @@
           <p>LingoBrowser has no advertising or third-party analytics SDKs. The developer does not collect your browsing history, audio, subtitles or app usage. Deleting the app also deletes the history, bookmarks, settings and photo of the day stored on your device. If device backup is on, app data may be included in iCloud or computer backups. When you email support, the developer uses your email address and the information you send to respond. Contact the address below with privacy questions or to request deletion of a support email.</p>
           <p><a href="mailto:feedback@decultureware.com?subject=LingoBrowser%20privacy">feedback@decultureware.com</a></p>
           <p><a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a></p>
-          <p>Effective December 14, 2026</p>
+          <p>Effective December 21, 2026</p>
         </section>
     </div></div></div></div>
   </main>
