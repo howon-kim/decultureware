@@ -1,15 +1,14 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111"><script src="../../theme.js?v=96c6f371a83b"></script><link rel="stylesheet" href="../../theme.css?v=e13b99b6b99d">
 <meta name="description" content="색 네 가지와 움직이는 배경으로 BananaCal 테마를 만들어 보세요."><title>테마 만들기 · BananaCal</title>
 <link rel="preload" href="../../assets/fonts/DCW-Suite-v1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../showroom.css?v=88734776b7f8"><link rel="stylesheet" href="../../bananacal/theme-maker/theme-maker.css">
-<script src="../../bananacal/theme-maker/theme-maker.js" defer></script></head>
+<link rel="stylesheet" href="../../showroom.css?v=88734776b7f8"><link rel="stylesheet" href="../../bananacal/theme-maker/theme-maker.css?v=5bef05996f00">
+<script src="../../bananacal/theme-maker/text.js?v=af95263bfbb3" defer></script><script src="../../bananacal/theme-maker/theme-maker.js?v=cbc9e1af8d79" defer></script><link rel="alternate" hreflang="en" href="../../bananacal/theme-maker.html"><link rel="alternate" hreflang="ko" href="theme-maker.html"><link rel="alternate" hreflang="ja" href="../../ja/bananacal/theme-maker.html"><link rel="alternate" hreflang="x-default" href="../../bananacal/theme-maker.html"></head>
 <body class="app" style="--bg-light:#ffe58a;--fg-light:#2b2100;--bg-dark:#33290a;--fg-dark:#ffe58a">
 <a class="skip" href="#controls">편집으로 이동</a>
-<header class="header wrap"><a class="brand-mark" href="../index.html" aria-label="Design Culture Software 홈">dcw.</a><nav aria-label="주 메뉴"><a href="../apps/bananacal.html">BananaCal</a></nav></header>
+<header class="header wrap"><a class="brand-mark" href="../index.html" aria-label="Design Culture Software 홈">dcw.</a><nav aria-label="주 메뉴"><a href="../apps/bananacal.html">BananaCal</a><span class="language-switch" role="group" aria-label="언어 선택"><a href="../../bananacal/theme-maker.html" lang="en" hreflang="en">EN</a><span aria-hidden="true">/</span><a href="theme-maker.html" lang="ko" hreflang="ko" aria-current="page">한국어</a><span aria-hidden="true">/</span><a href="../../ja/bananacal/theme-maker.html" lang="ja" hreflang="ja">日本語</a></span></nav></header>
 <main class="maker">
 <h1 class="title">바나나칼 테마 만들기</h1>
 
@@ -92,6 +91,7 @@
     </div>
     <input type="text" id="link" readonly hidden aria-label="공유 링크">
     <p class="hint">사진과 이미지는 이 브라우저 안에서만 처리하고 서버로 보내지 않아요.</p>
+    <p class="hint">아직 BananaCal 앱에서는 테마 파일을 열 수 없어요. 지금은 여기서 만들고 저장해 둘 수 있어요.</p>
   </section>
 </form>
 </main>
@@ -109,7 +109,7 @@
       <li style="--c:#2f9e5b"><b>산책</b><small>오후 9:00 – 9:30</small></li>
     </ul></div></div>
   <div class="page" data-page="today">
-    <div class="today-head"><strong>투데이</strong><small class="full-date"></small></div>
+    <div class="today-head"><strong>오늘</strong><small class="full-date"></small></div>
     <div class="w weather" data-widget="clockWeather"><img class="bg" alt="" hidden><div class="veil" hidden></div><div><b>서울</b><span>4°</span><small>맑음 · 최고 6° 최저 -3°</small></div><time>9:41</time></div>
     <div class="w clocks" data-widget="worldClocks"><img class="bg" alt="" hidden><div class="veil" hidden></div><h3>세계 시계</h3>
       <p><span><b>뉴욕</b><small>어제</small></span><time>19:41</time></p>
@@ -139,6 +139,6 @@
       <h3>오늘</h3><span>책 고르기</span><span>자료 보내기</span><span>오븐 켜기</span>
       <h3>이번 주</h3><span>선물 포장하기</span><span>기차표 예매하기</span></div>
   </div>
-  <div class="bar" role="group" aria-label="미리 볼 화면"><button type="button" data-page="calendar" aria-label="달력"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 5h12v11H4zM4 8.5h12M7 3v3M13 3v3"/></svg></button><button type="button" data-page="today" aria-label="투데이"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/></svg></button><button type="button" data-page="focus" aria-label="포커스"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M11 2.5 5 11.5h4.5L9 17.5l6-9h-4.5z"/></svg></button><button type="button" data-page="reminders" aria-label="미리 알림"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M9 5.5h8M9 14.5h8M3 5.5l1.5 1.5L7 4M3 14.5l1.5 1.5L7 13"/></svg></button></div>
+  <div class="bar" role="group" aria-label="미리 볼 화면"><button type="button" data-page="calendar" aria-label="달력"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M4 5h12v11H4zM4 8.5h12M7 3v3M13 3v3"></path></svg></button><button type="button" data-page="today" aria-label="오늘"><svg aria-hidden="true" viewbox="0 0 20 20"><circle cx="10" cy="10" r="3.2"></circle><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"></path></svg></button><button type="button" data-page="focus" aria-label="포커스"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M11 2.5 5 11.5h4.5L9 17.5l6-9h-4.5z"></path></svg></button><button type="button" data-page="reminders" aria-label="미리 알림"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M9 5.5h8M9 14.5h8M3 5.5l1.5 1.5L7 4M3 14.5l1.5 1.5L7 13"></path></svg></button></div>
 </template>
 </body></html>

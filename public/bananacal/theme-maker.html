@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111"><script src="../theme.js?v=96c6f371a83b"></script><link rel="stylesheet" href="../theme.css?v=e13b99b6b99d">
+<meta name="description" content="Make BananaCal themes from four colors and moving backgrounds."><title>Theme maker · BananaCal</title>
+<link rel="preload" href="../assets/fonts/DCW-Suite-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../showroom.css?v=88734776b7f8"><link rel="stylesheet" href="theme-maker/theme-maker.css?v=5bef05996f00">
+<script src="theme-maker/text.js?v=af95263bfbb3" defer></script><script src="theme-maker/theme-maker.js?v=cbc9e1af8d79" defer></script><link rel="alternate" hreflang="en" href="theme-maker.html"><link rel="alternate" hreflang="ko" href="../ko/bananacal/theme-maker.html"><link rel="alternate" hreflang="ja" href="../ja/bananacal/theme-maker.html"><link rel="alternate" hreflang="x-default" href="theme-maker.html"></head>
+<body class="app" style="--bg-light:#ffe58a;--fg-light:#2b2100;--bg-dark:#33290a;--fg-dark:#ffe58a">
+<a class="skip" href="#controls">Skip to editor</a>
+<header class="header wrap"><a class="brand-mark" href="../index.html" aria-label="Design Culture Software home">dcw.</a><nav aria-label="Main navigation"><a href="../apps/bananacal.html">BananaCal</a><span class="language-switch" role="group" aria-label="Language"><a href="theme-maker.html" lang="en" hreflang="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="../ko/bananacal/theme-maker.html" lang="ko" hreflang="ko">한국어</a><span aria-hidden="true">/</span><a href="../ja/bananacal/theme-maker.html" lang="ja" hreflang="ja">日本語</a></span></nav></header>
+<main class="maker">
+<h1 class="title">Make a BananaCal theme</h1>
+
+<section class="stage" aria-label="Preview">
+  <figure data-scheme="light"><figcaption>Light</figcaption><div class="panel"></div></figure>
+  <figure data-scheme="dark"><figcaption>Dark</figcaption><div class="panel"></div></figure>
+</section>
+
+<form class="controls" id="controls" autocomplete="off" inert>
+  <noscript><p>Turn on JavaScript in your browser to make a theme.</p></noscript>
+  <section>
+    <div class="row"><h2>Start from</h2><button type="button" class="quiet" id="undo" disabled>Undo</button></div>
+    <div class="presets" id="presets"></div>
+    <label class="pick"><input type="file" id="photo" accept="image/*"><span>Pick colors from a photo</span></label>
+  </section>
+
+  <section>
+    <h2>Colors</h2>
+    <div class="segments" role="radiogroup" aria-label="Mode to edit">
+      <label><input type="radio" name="scheme" value="light" checked><span>Light</span></label>
+      <label><input type="radio" name="scheme" value="dark"><span>Dark</span></label>
+    </div>
+    <label class="check" id="auto-row" hidden><input type="checkbox" id="auto-dark"><span>Match the light colors automatically</span></label>
+    <div id="colors"></div>
+    <div class="warning" id="warning" role="status" hidden><p></p><button type="button" id="fix">Make it readable</button></div>
+  </section>
+
+  <section data-page="calendar">
+    <h2>Calendar background</h2>
+    <div class="segments" role="radiogroup" aria-label="Light and dark calendar backgrounds">
+      <label><input type="radio" name="header-split" value="together"><span>Same for both</span></label>
+      <label><input type="radio" name="header-split" value="apart"><span>Separate</span></label>
+    </div>
+    <div class="segments" id="header-scheme" role="radiogroup" aria-label="Calendar background mode to edit" hidden>
+      <label><input type="radio" name="header-scheme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="header-scheme" value="dark"><span>Dark</span></label>
+    </div>
+    <div class="segments" role="radiogroup" aria-label="Calendar background style">
+      <label><input type="radio" name="header" value="solid"><span>Solid</span></label>
+      <label><input type="radio" name="header" value="gradient"><span>Gradient</span></label>
+      <label><input type="radio" name="header" value="wave"><span>Wave</span></label>
+      <label><input type="radio" name="header" value="image"><span>Image</span></label>
+    </div>
+    <div class="image-options" data-slot="calendar" hidden></div>
+  </section>
+
+  <section id="widget-section">
+    <h2>Today widget backgrounds</h2>
+    <p class="hint">Set one background for all widgets, then change any of them on its own. You can also pick a widget by clicking it in the preview.</p>
+    <select id="target" aria-label="Widget to change"></select>
+    <div class="segments" role="radiogroup" aria-label="Light and dark">
+      <label><input type="radio" name="split" value="together"><span>Same for both</span></label>
+      <label><input type="radio" name="split" value="apart"><span>Separate</span></label>
+    </div>
+    <div class="segments" id="widget-scheme" role="radiogroup" aria-label="Widget background mode to edit" hidden>
+      <label><input type="radio" name="widget-scheme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="widget-scheme" value="dark"><span>Dark</span></label>
+    </div>
+    <div class="segments" role="radiogroup" aria-label="Today widget background style">
+      <label id="inherit"><input type="radio" name="widget" value="inherit"><span></span></label>
+      <label id="plain"><input type="radio" name="widget" value="auto"><span>Default</span></label>
+      <label><input type="radio" name="widget" value="color"><span>Color</span></label>
+      <label><input type="radio" name="widget" value="image"><span>Image</span></label>
+    </div>
+    <div id="widget-color" hidden></div>
+    <div class="image-options" data-slot="widget" hidden></div>
+  </section>
+
+  <section>
+    <h2>Name</h2>
+    <label class="field"><span>Theme name</span><input type="text" id="name" maxlength="40" required></label>
+    <label class="field"><span>Made by</span><input type="text" id="author" maxlength="40" placeholder="Optional"></label>
+  </section>
+
+  <section class="save">
+    <button type="button" class="button" id="download">Save theme file</button>
+    <div class="actions">
+      <button type="button" class="pick" id="share"><span>Copy link</span></button>
+      <label class="pick"><input type="file" id="open" accept=".bananatheme"><span>Open theme file</span></label>
+    </div>
+    <input type="text" id="link" readonly hidden aria-label="Share link">
+    <p class="hint">Your photos and images stay in this browser and are never uploaded.</p>
+    <p class="hint">BananaCal can’t open theme files yet. For now, you can design a theme here and save it.</p>
+  </section>
+</form>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<template id="panel">
+  <div class="page" data-page="calendar"><div class="cal"><img class="bg" alt="" hidden><div class="veil" hidden></div><div class="deco"></div>
+    <div class="cal-head"><div><small class="year"></small><strong class="month"></strong></div><span class="nav" aria-hidden="true"><i></i><i></i></span></div>
+    <div class="grid"></div></div>
+  <div class="day"><div class="day-head"><span class="date"><small></small><b></b></span><div><strong class="weekday"></strong><small>4 events</small></div><span class="today">Today</span></div>
+    <ul>
+      <li style="--c:#2f7de1"><b>Team check-in</b><small>9:00 – 10:00 AM</small></li>
+      <li style="--c:#e8792b"><b>Design review</b><small>11:00 AM – 12:00 PM</small></li>
+      <li style="--c:#8b5fd0"><b>Dinner with friends</b><small>6:30 – 8:00 PM</small></li>
+      <li style="--c:#2f9e5b"><b>Walk</b><small>9:00 – 9:30 PM</small></li>
+    </ul></div></div>
+  <div class="page" data-page="today">
+    <div class="today-head"><strong>Today</strong><small class="full-date"></small></div>
+    <div class="w weather" data-widget="clockWeather"><img class="bg" alt="" hidden><div class="veil" hidden></div><div><b>Seoul</b><span>4°</span><small>Sunny · High 6° Low -3°</small></div><time>9:41</time></div>
+    <div class="w clocks" data-widget="worldClocks"><img class="bg" alt="" hidden><div class="veil" hidden></div><h3>World Clock</h3>
+      <p><span><b>New York</b><small>Yesterday</small></span><time>19:41</time></p>
+      <p><span><b>London</b><small>Today</small></span><time>00:41</time></p>
+      <p><span><b>Tokyo</b><small>Today</small></span><time>09:41</time></p></div>
+    <div class="pair last">
+      <div class="w upcoming" data-widget="nextEvent"><img class="bg" alt="" hidden><div class="veil" hidden></div><h3>Next Event</h3><b>Team check-in</b><small>10:00 AM</small><small>In 19 min</small></div>
+      <div class="w tasks" data-widget="tasks"><img class="bg" alt="" hidden><div class="veil" hidden></div><h3>Today’s Tasks</h3><span>Choose a book</span><span>Send the files</span><span>Turn on the oven</span></div></div>
+  </div>
+  <div class="page" data-page="focus">
+    <div class="today-head"><strong>Focus</strong><small class="full-date"></small></div>
+    <div class="w briefing" data-widget="briefing"><img class="bg" alt="" hidden><div class="veil" hidden></div><b>Good morning</b><small>4 events · 3 tasks · Sunny 4°</small></div>
+    <div class="w week" data-widget="weeklyWeather"><img class="bg" alt="" hidden><div class="veil" hidden></div><span>Wed<b>6°</b></span><span>Thu<b>3°</b></span><span>Fri<b>1°</b></span><span>Sat<b>4°</b></span><span>Sun<b>7°</b></span></div>
+    <div class="pair">
+      <div class="w tool" data-widget="pomodoro"><img class="bg" alt="" hidden><div class="veil" hidden></div><h3>Pomodoro</h3><time>25:00</time></div>
+      <div class="w tool" data-widget="countdown"><img class="bg" alt="" hidden><div class="veil" hidden></div><h3>Countdown</h3><time>05:00</time></div>
+      <div class="w tool" data-widget="stopwatch"><img class="bg" alt="" hidden><div class="veil" hidden></div><h3>Stopwatch</h3><time>00:00</time></div>
+      <div class="w tool" data-widget="clock"><img class="bg" alt="" hidden><div class="veil" hidden></div><h3>Clock</h3><time>9:41</time></div>
+    </div>
+    <div class="last">
+      <div class="w line" data-widget="invitations"><img class="bg" alt="" hidden><div class="veil" hidden></div><b>Invitations</b><small>Party on Friday</small></div>
+      <div class="w line" data-widget="quickAdd"><img class="bg" alt="" hidden><div class="veil" hidden></div><b>Quick Add</b><small>Event or reminder</small></div></div>
+  </div>
+  <div class="page" data-page="reminders">
+    <div class="today-head"><strong>Reminders</strong><small>5 to do</small></div>
+    <div class="day list">
+      <h3>Today</h3><span>Choose a book</span><span>Send the files</span><span>Turn on the oven</span>
+      <h3>This Week</h3><span>Wrap the presents</span><span>Book train tickets</span></div>
+  </div>
+  <div class="bar" role="group" aria-label="Screen to preview"><button type="button" data-page="calendar" aria-label="Calendar"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 5h12v11H4zM4 8.5h12M7 3v3M13 3v3"/></svg></button><button type="button" data-page="today" aria-label="Today"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/></svg></button><button type="button" data-page="focus" aria-label="Focus"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M11 2.5 5 11.5h4.5L9 17.5l6-9h-4.5z"/></svg></button><button type="button" data-page="reminders" aria-label="Reminders"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M9 5.5h8M9 14.5h8M3 5.5l1.5 1.5L7 4M3 14.5l1.5 1.5L7 13"/></svg></button></div>
+</template>
+</body></html>

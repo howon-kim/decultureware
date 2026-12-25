@@ -83,9 +83,10 @@ def site_header(base):
 
 def version_public_assets():
     """Changing CSS/JS changes its URL, including for browsers with an old cache."""
-    versions = {name: hashlib.sha256((PUBLIC_DIR / name).read_bytes()).hexdigest()[:12]
+    versions = {Path(name).name: hashlib.sha256((PUBLIC_DIR / name).read_bytes()).hexdigest()[:12]
                 for name in ('showroom.css', 'home.css', 'subpage.css', 'showroom.js', 'home.js', 'glass.js',
-                             'theme.css', 'theme.js')}
+                             'theme.css', 'theme.js', 'bananacal/theme-maker/theme-maker.css',
+                             'bananacal/theme-maker/theme-maker.js', 'bananacal/theme-maker/text.js')}
 
     def replace(match):
         attr, value = match.groups()

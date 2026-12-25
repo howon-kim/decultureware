@@ -13,11 +13,12 @@ APPS = load_apps()
 LOCALIZED_STORE_URLS = {app['url']: app['localized_urls'] for app in APPS if 'localized_urls' in app}
 SHOWROOM = [Path('index.html'), *(Path('apps', app['slug'] + '.html') for app in APPS)]
 FEEDBACK = Path('bananacal/contact.html')
+THEME_MAKER = Path('bananacal/theme-maker.html')
 KOREAN_POLICIES = [Path('habitplate/privacy.html')]
 SUPPORT = [Path(app['slug'], name + '.html') for app in APPS if 'support_links' not in app
            for name in ('contact', 'privacy', 'terms')]
-PAGES = SHOWROOM + SUPPORT
-EDITIONS = {'en': set(PAGES), 'ko': set(SHOWROOM + [FEEDBACK] + KOREAN_POLICIES), 'ja': set(PAGES)}
+PAGES = SHOWROOM + SUPPORT + [THEME_MAKER]
+EDITIONS = {'en': set(PAGES), 'ko': set(SHOWROOM + [FEEDBACK, THEME_MAKER] + KOREAN_POLICIES), 'ja': set(PAGES)}
 LANGUAGE_NAMES = {'en': 'EN', 'ko': '한국어', 'ja': '日本語'}
 LANGUAGE_LABELS = {'en': 'Language', 'ko': '언어 선택', 'ja': '言語を選択'}
 
@@ -126,7 +127,7 @@ class LocalizedHTML(HTMLParser):
                 value = self.lang
             elif key in ('href', 'src'):
                 value = self.url(value)
-            elif key in ('alt', 'aria-label') or (key == 'content' and dict(attrs).get('name') == 'description'):
+            elif key in ('alt', 'aria-label', 'placeholder') or (key == 'content' and dict(attrs).get('name') == 'description'):
                 value = translated(value, self.catalog)
             values.append(f'{key}="{escape(value, quote=True)}"')
         self.output.append('<' + ' '.join([tag, *values]) + '>')
@@ -150,6 +151,7 @@ def build():
     japanese = read_json(CONTENT_DIR / 'locales/ja.json')
     contact = japanese | read_json(CONTENT_DIR / 'locales/ja-contact.json')
     policies = japanese | read_json(CONTENT_DIR / 'locales/ja-policies.json')
+    theme_maker = {lang: read_json(CONTENT_DIR / f'locales/{lang}-theme-maker.json') for lang in ('ko', 'ja')}
     for page in PAGES:
         original = paint(strip_languages((PUBLIC_DIR / page).read_text()), page)
         for lang, pages in EDITIONS.items():
@@ -167,6 +169,8 @@ def build():
                     catalog = contact if page.name == 'contact.html' else policies
                 elif lang == 'ko' and page in KOREAN_POLICIES:
                     catalog = korean_policies
+                if page == THEME_MAKER:
+                    catalog = theme_maker[lang]
                 parser = LocalizedHTML(page, lang, catalog)
                 parser.feed(original)
                 parser.close()

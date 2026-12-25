@@ -1,23 +1,19 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
+const T = window.themeMakerText, LANG = document.documentElement.lang; // text.js
 const KEYS = ['paper', 'ink', 'accent', 'selection'];
-const COLOR_LABELS = {
-  paper: ['바탕', '패널과 카드의 배경'], ink: ['글자', '날짜와 일정 제목'],
-  accent: ['강조', '점과 작은 표시'], selection: ['선택', '오늘 날짜와 고른 탭'],
-};
 const HEADERS = ['solid', 'gradient', 'wave', 'image'];
 // Named after MenuBarTodayLayout.Kind in the app. A widget with a tint has its own look and keeps it unless changed here.
 const WIDGETS = {
-  clockWeather: {name: '날씨', page: 'today', tint: '#3F83D0'}, worldClocks: {name: '세계 시계', page: 'today'},
-  nextEvent: {name: '다음 일정', page: 'today'}, tasks: {name: '오늘 할 일', page: 'today'},
-  briefing: {name: '브리핑', page: 'focus'}, weeklyWeather: {name: '주간 날씨', page: 'focus'},
-  pomodoro: {name: '뽀모도로', page: 'focus', tint: '#4FA35B'}, countdown: {name: '타이머', page: 'focus', tint: '#E09A3E'},
-  stopwatch: {name: '스톱워치', page: 'focus', tint: '#4B83D6'}, clock: {name: '시계', page: 'focus', tint: '#8B6FC9'},
-  invitations: {name: '받은 초대', page: 'focus'}, quickAdd: {name: '빠른 추가', page: 'focus'},
+  clockWeather: {page: 'today', tint: '#3F83D0'}, worldClocks: {page: 'today'},
+  nextEvent: {page: 'today'}, tasks: {page: 'today'},
+  briefing: {page: 'focus'}, weeklyWeather: {page: 'focus'},
+  pomodoro: {page: 'focus', tint: '#4FA35B'}, countdown: {page: 'focus', tint: '#E09A3E'},
+  stopwatch: {page: 'focus', tint: '#4B83D6'}, clock: {page: 'focus', tint: '#8B6FC9'},
+  invitations: {page: 'focus'}, quickAdd: {page: 'focus'},
 };
 const TARGETS = ['all', ...Object.keys(WIDGETS)];
-const STYLE_LABELS = {auto: '기본', color: '색', image: '이미지'};
 const SCHEMES = ['light', 'dark'];
 const widgetSlot = id => 'widget-' + id, darkSlot = id => widgetSlot(id) + '-dark';
 const IMAGES = ['calendar', 'calendar-dark', ...TARGETS.flatMap(id => [widgetSlot(id), darkSlot(id)])];
@@ -26,12 +22,12 @@ const DRAFT_KEY = 'bananacal-theme-draft';
 const colors = (paper, ink, accent, selection) => ({paper, ink, accent, selection});
 // The first pair is the app's own Banana Peel palette (BananaPeelPalette).
 const PRESETS = [
-  {name: '바나나 껍질', header: 'wave', light: colors('#FFF8E9', '#513B26', '#79551F', '#F5C94D'), dark: colors('#29251F', '#FFF4DC', '#D4AF64', '#6B471A')},
-  {name: '말차 라떼', header: 'wave', light: colors('#F6F8EC', '#33402A', '#4F7030', '#C9DDA0')},
-  {name: '딸기 우유', header: 'gradient', light: colors('#FFF4F4', '#54272F', '#B13A55', '#FFC2CB')},
-  {name: '새벽 바다', header: 'wave', light: colors('#EFF6FA', '#1D3446', '#1F6C94', '#A9D5EA')},
-  {name: '자두', header: 'gradient', light: colors('#F8F3FA', '#3B2444', '#7F4096', '#DDBDEB')},
-  {name: '신문', header: 'solid', light: colors('#F5F5F3', '#1B1B1B', '#505050', '#D6D6D2')},
+  {name: T.presets[0], header: 'wave', light: colors('#FFF8E9', '#513B26', '#79551F', '#F5C94D'), dark: colors('#29251F', '#FFF4DC', '#D4AF64', '#6B471A')},
+  {name: T.presets[1], header: 'wave', light: colors('#F6F8EC', '#33402A', '#4F7030', '#C9DDA0')},
+  {name: T.presets[2], header: 'gradient', light: colors('#FFF4F4', '#54272F', '#B13A55', '#FFC2CB')},
+  {name: T.presets[3], header: 'wave', light: colors('#EFF6FA', '#1D3446', '#1F6C94', '#A9D5EA')},
+  {name: T.presets[4], header: 'gradient', light: colors('#F8F3FA', '#3B2444', '#7F4096', '#DDBDEB')},
+  {name: T.presets[5], header: 'solid', light: colors('#F5F5F3', '#1B1B1B', '#505050', '#D6D6D2')},
 ];
 
 /* ---- Colour: OKLCH keeps lightness changes even across hues ---- */
@@ -78,9 +74,9 @@ const cardColor = paper => mix(paper, '#FFFFFF', isDark(paper) ? .05 : .55);
 const readable = (color, grounds) => grounds.every(ground => contrast(color, ground) >= 4.5);
 function problems(c) {
   const grounds = [c.paper, cardColor(c.paper)], found = [];
-  if (!readable(c.ink, grounds)) found.push('글자색이 바탕에 묻혀요.');
-  if (!readable(c.accent, grounds)) found.push('강조색이 바탕에 묻혀요.');
-  if (!readable(c.ink, [c.selection])) found.push('오늘 날짜의 글자가 선택색에 묻혀요.');
+  if (!readable(c.ink, grounds)) found.push(T.inkFaint);
+  if (!readable(c.accent, grounds)) found.push(T.accentFaint);
+  if (!readable(c.ink, [c.selection])) found.push(T.todayFaint);
   return found;
 }
 function shift(color, target, ok) {
@@ -228,7 +224,7 @@ function manifest({images = true} = {}) {
     }]));
   }
   return {
-    formatVersion: 1, id: state.id, name: state.name.trim() || '이름 없는 테마',
+    formatVersion: 1, id: state.id, name: state.name.trim() || T.untitled,
     ...(state.author.trim() && {author: state.author.trim()}),
     light: palette(state.light), ...(state.dark && {dark: palette(state.dark)}),
     header: !state.header.split ? {...header('light'), ...(header('light').file && {veil: veil('calendar')})}
@@ -238,10 +234,10 @@ function manifest({images = true} = {}) {
 }
 // Files, links and drafts can come from anyone: keep only values this page knows.
 function parseManifest(data) {
-  if (!data || typeof data !== 'object') throw new Error('테마 파일이 아니에요.');
-  if (data.formatVersion !== 1) throw new Error('이 테마는 더 새로운 형식이라 열 수 없어요.');
+  if (!data || typeof data !== 'object') throw new Error(T.notTheme);
+  if (data.formatVersion !== 1) throw new Error(T.newerFormat);
   const palette = value => {
-    if (!value || !KEYS.every(k => /^#[0-9a-f]{6}$/i.test(value[k]))) throw new Error('테마의 색 정보가 잘못됐어요.');
+    if (!value || !KEYS.every(k => /^#[0-9a-f]{6}$/i.test(value[k]))) throw new Error(T.badColors);
     return Object.fromEntries(KEYS.map(k => [k, value[k].toUpperCase()]));
   };
   const text = value => typeof value === 'string' ? value.slice(0, 40) : '';
@@ -253,7 +249,7 @@ function parseManifest(data) {
   const header = split ? {split, light: headerPart(data.header.light), dark: headerPart(data.header.dark)} : {light: headerPart(data.header)};
   if (split) for (const which of SCHEMES) veils[which === 'dark' ? 'calendar-dark' : 'calendar'] = veil({[which]: data.header[which]?.veil});
   else veils.calendar = veil(data.header?.veil);
-  const part = (value, color) => Object.hasOwn(STYLE_LABELS, String(value?.style)) && (value.style !== 'color' || color)
+  const part = (value, color) => Object.hasOwn(T.styles, String(value?.style)) && (value.style !== 'color' || color)
     ? {style: value.style, ...(color && {color})} : {style: 'inherit'};
   for (const id of TARGETS) {
     const value = data.widgets?.[id];
@@ -282,15 +278,21 @@ function buildPanels() {
   const now = new Date(), y = now.getFullYear(), m = now.getMonth();
   const start = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
   const cells = Math.ceil((start + days) / 7) * 7;
+  const monthName = now.toLocaleDateString(LANG, {month: 'short'});
   for (const figure of panels) {
     const panel = figure.querySelector('.panel');
     panel.append($('panel').content.cloneNode(true));
     panel.querySelector('.year').textContent = y;
-    panel.querySelector('.month').textContent = `${m + 1}월`;
-    panel.querySelector('.date small').textContent = `${m + 1}월`;
+    panel.querySelector('.month').textContent = now.toLocaleDateString(LANG, {month: 'long'});
+    panel.querySelector('.date small').textContent = monthName;
     panel.querySelector('.date b').textContent = now.getDate();
-    panel.querySelector('.weekday').textContent = now.toLocaleDateString('ko-KR', {weekday: 'long'});
-    for (const element of panel.querySelectorAll('.full-date')) element.textContent = now.toLocaleDateString('ko-KR', {month: 'long', day: 'numeric', weekday: 'long'});
+    panel.querySelector('.weekday').textContent = now.toLocaleDateString(LANG, {weekday: 'long'});
+    for (const element of panel.querySelectorAll('.full-date')) element.textContent = now.toLocaleDateString(LANG, {month: 'long', day: 'numeric', weekday: 'long'});
+    // One word in English is two in Korean: "today" the day and Today the page.
+    for (const [name, label] of Object.entries(T.pages)) {
+      panel.querySelector(`.page[data-page=${name}] .today-head strong`).textContent = label;
+      panel.querySelector(`.bar [data-page=${name}]`).setAttribute('aria-label', label);
+    }
     const grid = panel.querySelector('.grid');
     const cell = (text, column, ...names) => {
       const span = document.createElement('span');
@@ -299,7 +301,8 @@ function buildPanels() {
       grid.append(span);
     };
     panel.style.setProperty('--height', 640 + (cells / 7 - 5) * 33 + 'px');
-    [...'일월화수목금토'].forEach((name, i) => cell(name, i, 'wd'));
+    // 4 January 2026 was a Sunday.
+    for (let i = 0; i < 7; i++) cell(new Date(2026, 0, 4 + i).toLocaleDateString(LANG, {weekday: 'narrow'}), i, 'wd');
     for (let i = 0; i < cells; i++) {
       const date = new Date(y, m, i - start + 1), day = date.getDate(), inside = date.getMonth() === m;
       const names = [];
@@ -377,19 +380,19 @@ function buildControls() {
     $('presets').append(button);
   }
   for (const key of KEYS) {
-    $('colors').append(colorRow(key, ...COLOR_LABELS[key], (value, options) => update({[scheme]: {...themeColors(scheme), [key]: value}}, options)));
+    $('colors').append(colorRow(key, ...T.colors[key], (value, options) => update({[scheme]: {...themeColors(scheme), [key]: value}}, options)));
   }
-  $('widget-color').append(colorRow('widget', '위젯', '위젯의 배경색', (value, options) => setWidget(target, {color: value}, options)));
+  $('widget-color').append(colorRow('widget', T.widget, T.widgetNote, (value, options) => setWidget(target, {color: value}, options)));
   const group = (label, ids) => `<optgroup label="${label}">${ids.map(id => `<option value="${id}"></option>`).join('')}</optgroup>`;
-  $('target').innerHTML = '<option value="all"></option>' + [['투데이', 'today'], ['포커스', 'focus']].map(([label, name]) => group(label, Object.keys(WIDGETS).filter(id => WIDGETS[id].page === name))).join('');
+  $('target').innerHTML = '<option value="all"></option>' + Object.entries(T.pages).map(([name, label]) => group(label, Object.keys(WIDGETS).filter(id => WIDGETS[id].page === name))).join('');
   for (const options of document.querySelectorAll('.image-options')) {
     const calendar = options.dataset.slot === 'calendar';
     const current = () => calendar ? headerSlot(scheme) : slotOf(target, scheme);
     const split = () => calendar ? state.header.split : isSplit(target);
     options.innerHTML = `<div class="actions"><label class="pick"><input type="file" accept="image/gif,image/png,image/apng,image/webp,image/jpeg"><span></span></label>
-      <button type="button" class="pick match"><span>이미지에 색 맞추기</span></button></div>
-      <div class="tune"><label class="range"><span>옅게</span><input type="range" min="0" max="95" step="5"><output></output></label>
-      <div class="notice"><span></span><button type="button" class="quiet">자동으로 맞추기</button></div></div>`;
+      <button type="button" class="pick match"><span>${T.matchImage}</span></button></div>
+      <div class="tune"><label class="range"><span>${T.fade}</span><input type="range" min="0" max="95" step="5"><output></output></label>
+      <div class="notice"><span></span><button type="button" class="quiet">${T.fadeAuto}</button></div></div>`;
     const [file, range] = options.querySelectorAll('input');
     const setVeil = (value, continuous) => update({veil: {...state.veil, [current()]: value}}, {continuous});
     onFile(file, async picked => {
@@ -413,7 +416,7 @@ function buildControls() {
 function colorRow(key, label, note, change) {
   const row = document.createElement('div');
   row.className = 'color';
-  row.innerHTML = `<input type="color" aria-label="${label}색"><div><b>${label}</b><small>${note}</small></div><input type="text" aria-label="${label}색 코드" maxlength="7" spellcheck="false">`;
+  row.innerHTML = `<input type="color" aria-label="${T.colorOf(label)}"><div><b>${label}</b><small>${note}</small></div><input type="text" aria-label="${T.codeOf(label)}" maxlength="7" spellcheck="false">`;
   const [picker, code] = row.querySelectorAll('input');
   const set = (value, options) => change(value.toUpperCase(), options);
   picker.addEventListener('input', () => set(picker.value, {continuous: true}));
@@ -439,22 +442,22 @@ function render() {
   $('auto-dark').checked = !state.dark;
   const found = problems(c);
   const faint = illegible(scheme);
-  if (faint.length) found.push(`글자가 위젯 배경에 묻혀요 (${faint.map(targetName).join(', ')}).`);
+  if (faint.length) found.push(T.widgetsFaint(faint.map(targetName)));
   $('warning').hidden = !found.length;
   $('warning').firstElementChild.textContent = found.join(' ');
   for (const [name, value] of [['scheme', scheme], ['header', headerChosen(scheme)], ['header-split', state.header.split ? 'apart' : 'together'], ['header-scheme', scheme], ['widget', chosen(target, scheme)], ['split', isSplit(target) ? 'apart' : 'together'], ['widget-scheme', scheme]]) {
     for (const input of document.getElementsByName(name)) input.checked = input.value === value;
   }
   for (const option of $('target').querySelectorAll('option')) {
-    const id = option.value, inherit = WIDGETS[id]?.tint ? '원래 모습' : '전체와 같게';
+    const id = option.value, inherit = WIDGETS[id]?.tint ? T.ownLook : T.sameAsAll;
     const styles = [...new Set(SCHEMES.map(which => chosen(id, which)))];
     const changed = styles.some(style => style !== (id === 'all' ? 'auto' : 'inherit'));
-    option.textContent = targetName(id) + (changed ? ' · ' + styles.map(style => STYLE_LABELS[style] || inherit).join('/') : '');
+    option.textContent = targetName(id) + (changed ? ' · ' + styles.map(style => T.styles[style] || inherit).join('/') : '');
   }
   $('target').value = target;
   const own = WIDGETS[target]?.tint;
   $('inherit').hidden = target === 'all';
-  $('inherit').lastElementChild.textContent = own ? '원래 모습' : '전체와 같게';
+  $('inherit').lastElementChild.textContent = own ? T.ownLook : T.sameAsAll;
   $('plain').hidden = !!own;
   $('header-scheme').hidden = !state.header.split;
   $('widget-scheme').hidden = !isSplit(target);
@@ -463,15 +466,15 @@ function render() {
     const calendar = options.dataset.slot === 'calendar', split = calendar ? state.header.split : isSplit(target);
     const slot = calendar ? headerSlot(scheme) : slotOf(target, scheme), image = state.images[slot], tune = options.querySelector('.tune');
     options.hidden = (calendar ? headerChosen(scheme) : chosen(target, scheme)) !== 'image';
-    options.querySelector('.pick span').textContent = image ? '다른 이미지 고르기' : '이미지 고르기';
+    options.querySelector('.pick span').textContent = image ? T.changeImage : T.chooseImage;
     tune.hidden = options.querySelector('.match').hidden = !image;
     if (!image) continue;
     const percent = Math.round(veilOf(slot, scheme) * 100), notice = options.querySelector('.notice');
     tune.querySelector('input').value = percent;
     tune.querySelector('output').textContent = percent + '%';
-    const poor = [['light', '라이트'], ['dark', '다크']].filter(([which]) => (!split || which === scheme) && veilOf(slot, which) < neededVeil(image, themeColors(which)) - .001);
+    const poor = SCHEMES.filter(which => (!split || which === scheme) && veilOf(slot, which) < neededVeil(image, themeColors(which)) - .001);
     notice.hidden = !poor.length;
-    notice.querySelector('span').textContent = `${poor.map(([, label]) => label).join('와 ')}에서 글자가 잘 안 보일 수 있어요.`;
+    notice.querySelector('span').textContent = T.imageFaint(poor.map(which => T.schemes[which]));
   }
   for (const key of ['name', 'author']) if ($(key).value !== state[key]) $(key).value = state[key];
   $('undo').disabled = !history.length;
@@ -480,7 +483,7 @@ function render() {
   try { localStorage.setItem(DRAFT_KEY, draft); } catch { /* storage is blocked: no draft */ }
   saveImages();
 }
-const targetName = id => id === 'all' ? '모든 위젯' : WIDGETS[id].name;
+const targetName = id => id === 'all' ? T.allWidgets : T.widgets[id];
 let toastTimer;
 function toast(message) {
   $('toast').textContent = message;
@@ -501,7 +504,7 @@ const onFile = (input, action) => input.addEventListener('change', attempt(async
 async function loadImage(blob) {
   const url = URL.createObjectURL(blob), image = new Image();
   image.src = url;
-  try { await image.decode(); } catch { URL.revokeObjectURL(url); throw new Error('이미지를 읽지 못했어요. 다른 파일로 해 보세요.'); }
+  try { await image.decode(); } catch { URL.revokeObjectURL(url); throw new Error(T.badImage); }
   return {image, url};
 }
 function sniff(bytes) {
@@ -510,10 +513,10 @@ function sniff(bytes) {
   if (ascii(1, 4) === 'PNG') return 'png';
   if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return 'webp';
   if (bytes[0] === 0xFF && bytes[1] === 0xD8) return 'jpeg';
-  throw new Error('GIF, PNG, WebP, JPEG 이미지만 넣을 수 있어요.');
+  throw new Error(T.imageTypes);
 }
 async function makeImage(bytes) {
-  if (bytes.length > MAX_IMAGE) throw new Error('이미지는 20MB까지 넣을 수 있어요.');
+  if (bytes.length > MAX_IMAGE) throw new Error(T.imageTooBig);
   const type = sniff(bytes);
   let {image, url} = await loadImage(new Blob([bytes], {type: 'image/' + type}));
   const sample = pixels(image, 24);
@@ -528,10 +531,10 @@ async function makeImage(bytes) {
 }
 function checkTotal(slot, image) {
   const all = new Set([image, ...IMAGES.filter(other => other !== slot && state.images[other]).map(other => state.images[other])]);
-  if ([...all].reduce((sum, {bytes}) => sum + bytes.length, 0) > MAX_IMAGES) throw new Error('이미지는 모두 합쳐 60MB까지 넣을 수 있어요.');
+  if ([...all].reduce((sum, {bytes}) => sum + bytes.length, 0) > MAX_IMAGES) throw new Error(T.imagesTooBig);
 }
 async function readImage(file) {
-  if (file.size > MAX_IMAGE) throw new Error('이미지는 20MB까지 넣을 수 있어요.');
+  if (file.size > MAX_IMAGE) throw new Error(T.imageTooBig);
   return makeImage(new Uint8Array(await file.arrayBuffer()));
 }
 // The opaque pixels of a small copy. Animated images give their first frame.
@@ -549,7 +552,7 @@ async function paletteFrom(file) {
   const {image, url} = await loadImage(file);
   const points = pixels(image, 80).map(rgbToLab);
   URL.revokeObjectURL(url);
-  if (!points.length) throw new Error('사진에서 색을 찾지 못했어요.');
+  if (!points.length) throw new Error(T.noColors);
   const distance = (a, b) => (a[0] - b[0]) ** 2 * .4 + (a[1] - b[1]) ** 2 * 3 + (a[2] - b[2]) ** 2 * 3;
   let centers = [points[0]];
   while (centers.length < 7) centers.push(points.reduce((best, p) => {
@@ -608,7 +611,7 @@ async function inflate(bytes, limit) {
     const {done, value} = await reader.read();
     if (done) break;
     size += value.length;
-    if (size > limit) { await reader.cancel(); throw new Error('테마 파일이 너무 커요.'); }
+    if (size > limit) { await reader.cancel(); throw new Error(T.themeTooBig); }
     chunks.push(value);
   }
   return new Uint8Array(await new Blob(chunks).arrayBuffer());
@@ -640,24 +643,24 @@ const imageParts = data => Object.fromEntries([...(data.header?.light ? [['calen
   return widget?.style ? [[widgetSlot(id), widget]] : [[widgetSlot(id), widget?.light], [darkSlot(id), widget?.dark]];
 })].filter(([, part]) => part?.style === 'image'));
 async function openTheme(file) {
-  if (file.size > MAX_IMAGES + 1024 * 1024) throw new Error('테마 파일이 너무 커요.');
+  if (file.size > MAX_IMAGES + 1024 * 1024) throw new Error(T.themeTooBig);
   let files, data;
   try {
     files = await unzip(await file.arrayBuffer());
     data = JSON.parse(new TextDecoder().decode(await files.get('theme.json')()));
-  } catch { throw new Error('테마 파일을 읽지 못했어요. .bananatheme 파일인지 확인해 주세요.'); }
+  } catch { throw new Error(T.badTheme); }
   const next = parseManifest(data);
   const named = imageParts(data), loaded = new Map();
   for (const slot of IMAGES) {
     if (!named[slot]) continue;
     const read = files.get(named[slot].file);
-    if (!read) throw new Error('테마 파일에 이미지가 빠져 있어요.');
+    if (!read) throw new Error(T.missingImage);
     // Light and dark can share a file.
     if (!loaded.has(read)) loaded.set(read, await makeImage(await read()));
     next.images[slot] = loaded.get(read);
   }
   update(next);
-  toast(`‘${next.name || "이름 없는 테마"}’ 테마를 열었어요.`);
+  toast(T.opened(next.name || T.untitled));
 }
 
 /* ---- The draft's images, kept in this browser so a reload doesn't lose them ---- */
@@ -707,7 +710,7 @@ function fromLink() {
   try {
     const bytes = Uint8Array.from(atob(packed.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
     return parseManifest(JSON.parse(new TextDecoder().decode(bytes)));
-  } catch { toast('링크의 테마를 읽지 못했어요. 링크가 잘리지 않았는지 확인해 주세요.'); return null; }
+  } catch { toast(T.badLink); return null; }
 }
 function fromDraft() {
   try {
@@ -765,7 +768,7 @@ $('fix').addEventListener('click', () => {
 });
 $('undo').addEventListener('click', () => { state = history.pop(); editing = false; render(); });
 for (const key of ['name', 'author']) $(key).addEventListener('input', event => update({[key]: event.target.value}, {continuous: true}));
-onFile($('photo'), async file => { update({light: await paletteFrom(file), dark: null}); toast('사진에서 색을 골랐어요. 마음껏 바꿔 보세요.'); });
+onFile($('photo'), async file => { update({light: await paletteFrom(file), dark: null}); toast(T.photoDone); });
 onFile($('open'), openTheme);
 $('download').addEventListener('click', () => {
   const data = manifest(), files = [['theme.json', new TextEncoder().encode(JSON.stringify(data, null, 2))]];
@@ -780,10 +783,10 @@ $('share').addEventListener('click', async () => {
   const link = shareLink();
   try {
     await navigator.clipboard.writeText(link);
-    toast(Object.keys(imageParts(manifest())).length ? '링크를 복사했어요. 이미지는 파일로 저장해야 함께 보낼 수 있어요.' : '링크를 복사했어요.');
+    toast(Object.keys(imageParts(manifest())).length ? T.copiedNoImages : T.copied);
   } catch {
     $('link').value = link; $('link').hidden = false; $('link').select();
-    toast('아래 링크를 직접 복사해 주세요.');
+    toast(T.copyYourself);
   }
 });
 window.addEventListener('hashchange', () => { const next = fromLink(); if (next) update(next); });
