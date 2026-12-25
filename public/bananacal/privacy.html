@@ -33,21 +33,29 @@
                         <h2>Calendar Access</h2>
                         <p>The Application requests access to your Apple Calendar data (via the macOS EventKit framework) solely to display and manage your events within the Application. This data:</p>
                         <ul>
-                            <li>Never leaves your device through the Application</li>
-                            <li>Is not shared with the Service Provider or any third party</li>
+                            <li>Stays on your device, except for the limited details described under Flight Information and Location Access</li>
+                            <li>Is not sold, or used for advertising or analytics</li>
                             <li>Is accessed only while the Application is running</li>
                             <li>Remains fully under Apple's standard Calendar privacy controls</li>
                         </ul>
                         <p>You can revoke Calendar access at any time through System Settings → Privacy & Security → Calendars.</p>
 
+                        <h2>Flight Information</h2>
+                        <p>When you open an event that contains a flight number, the Application looks up that flight. Only the details needed for the lookup are sent. The event's title, notes, attendees and booking reference are not sent.</p>
+                        <ul>
+                            <li>Flight status: if the flight may use an airport in South Korea, the flight number and its departure and arrival dates are sent to a server operated by the Service Provider and hosted by Cloudflare. The server answers from flight lists published by Incheon International Airport Corporation and Korea Airports Corporation. It does not store or log the flights you look up, and does not send them to the airports.</li>
+                            <li>Aircraft position: around the time of the flight, the flight's callsign is sent to the public aircraft tracking networks <a href="https://www.adsb.lol/" target="_blank" rel="noopener noreferrer">ADSB.lol</a> and <a href="https://adsb.fi/" target="_blank" rel="noopener noreferrer">adsb.fi</a> to show the aircraft on a map.</li>
+                        </ul>
+                        <p>These requests contain no name, account or device identifier. As with any internet request, the receiving service can see your IP address. The Service Provider's server uses it only briefly to limit excessive requests.</p>
+
                         <h2>Location Access</h2>
-                        <p>The Application uses Apple's MapKit framework to display event locations on a map. Location search queries are processed by Apple's servers in accordance with <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>. The Service Provider does not receive or store any location data.</p>
+                        <p>The Application uses Apple's MapKit framework to display event locations on a map. To show a map or weather for an event, the event's location is also sent to Apple's map and weather services. Location search queries are processed by Apple's servers in accordance with <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>. The Service Provider does not receive or store any location data.</p>
 
                         <h2>Local Storage</h2>
                         <p>The Application stores preferences (such as selected calendars, appearance settings, and world clock time zones) locally on your device using macOS UserDefaults. In macOS 2.1.0 and later, the limited settings choices listed under App Analytics are also transmitted when Share Usage Statistics is on. Calendar and reminder contents are not included.</p>
 
                         <h2>Third-Party Services</h2>
-                        <p>The Application uses Apple frameworks (EventKit, MapKit, SwiftUI) that are subject to Apple's own privacy policies. In macOS 2.1.0 and later, usage statistics are sent to TelemetryDeck as described above. No advertising network is integrated into the Application.</p>
+                        <p>The Application uses Apple frameworks (EventKit, MapKit, SwiftUI) that are subject to Apple's own privacy policies. In macOS 2.1.0 and later, usage statistics are sent to TelemetryDeck as described above. Flight lookups use Cloudflare, ADSB.lol and adsb.fi as described under Flight Information. No advertising network is integrated into the Application.</p>
 
                         <h2>Children's Privacy</h2>
                         <p>The Application is not directed to children under the age of 13. The Service Provider does not knowingly collect children's personal information. If you believe a child has provided personal information, please contact the Service Provider at the address below.</p>
@@ -61,7 +69,7 @@
                         <h2 id="website-feedback">Website feedback</h2>
                         <p>The website's feedback link opens your email app. A message is sent to feedback@decultureware.com only when you send it from your email app. We receive your email address and the information you choose to include for support. Your calendar contents are not attached automatically. Please do not include passwords or sensitive calendar details. Feedback is retained in our support mailbox for handling your request; contact us at the address above to request deletion.</p>
                         <p>The website does not submit feedback through a server-side form. The hosting provider may retain its normal access logs.</p>
-                        <p class="effective-date"><strong>Effective Date:</strong> October 13, 2026</p>
+                        <p class="effective-date"><strong>Effective Date:</strong> December 26, 2026</p>
                     </div>
                 </div>
             </div>
