@@ -93,10 +93,10 @@
     "platform": "mac",
     "category": "Terminal",
     "tagline": "Your terminals keep running.",
-    "description": "A Mac terminal whose sessions survive quitting the app. Grid layouts, a drop-down notch terminal, and alerts when Claude Code finishes.",
+    "description": "A Mac terminal whose sessions survive quitting the app. Grid layouts, a drop-down notch terminal, and alerts when Claude Code, Codex or Grok finishes.",
     "features": [
       "Sessions that outlast the app",
-      "Up to 16 terminals on one page",
+      "Up to 48 terminals on one page",
       "A terminal from the notch, anywhere"
     ],
     "color": "#0c1742",
@@ -108,9 +108,24 @@
         "height": 960
       },
       {
+        "src": "bananashell/images/alert-1600.png",
+        "width": 1600,
+        "height": 780
+      },
+      {
         "src": "bananashell/images/notch-terminal-1400.png",
         "width": 1400,
         "height": 683
+      },
+      {
+        "src": "bananashell/images/themes-1600.png",
+        "width": 1600,
+        "height": 780
+      },
+      {
+        "src": "bananashell/images/extensions-1600.png",
+        "width": 1600,
+        "height": 820
       }
     ],
     "download": "https://github.com/howon-kim/bananaShell/releases/latest",
