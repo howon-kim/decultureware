@@ -52,13 +52,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline
 .intro .t { margin: 22px 0 12px; font-size: clamp(20px, 1.9vw, 30px); font-weight: 700; line-height: 1.35; letter-spacing: -.03em; text-wrap: balance; }
 .intro .d { max-width: 30em; }
 .intro .m { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 30px; font-size: 15px; font-weight: 600; }
+.intro .m.tool, .panel .m.tool { margin-top: 12px; }
 .button { display: inline-flex; align-items: center; min-height: 54px; padding: 8px 28px; border-radius: 30px; background: var(--fg); color: var(--bg); font-size: 17px; font-weight: 800; white-space: nowrap; }
 a.button { transition: transform .2s; }
 a.button:hover { transform: scale(1.03); }
-.button.unavailable { border: 2px solid var(--fg); background: none; color: inherit; }
+.button.unavailable, .button.outline { border: 2px solid var(--fg); background: none; color: inherit; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.m .text-link { margin-top: 0; }
-a.text-link:hover { opacity: .7; }
 .install { margin-top: 26px; font-size: 15px; }
 .install code { display: block; width: fit-content; max-width: 100%; margin-top: 8px; padding: 11px 16px; border-radius: 12px; overflow-x: auto; background: color-mix(in srgb, var(--fg) 14%, transparent); font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
 

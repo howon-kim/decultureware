@@ -52,9 +52,9 @@ def build():
   if a.get('url'):return f'<a class="st" href="{e(a["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Get {a["name"]} on the App Store">App Store ↗</a>'
   if a.get('download'):return f'<a class="st" href="{e(a["download"])}" target="_blank" rel="noopener noreferrer" aria-label="Download {a["name"]} from GitHub">Download ↗</a>'
   return '<span class="st">Coming soon</span>'
- def tool(a,base=''):
+ def tool(a,style,base=''):
   # A web page that goes with the app, such as BananaCal's theme maker.
-  return f'<a class="text-link" href="{base}{e(a["tool"]["path"])}">{e(a["tool"]["label"])} →</a>' if a.get('tool') else ''
+  return f'<p class="m tool"><a class="{style}" href="{base}{e(a["tool"]["path"])}">{e(a["tool"]["label"])} →</a></p>' if a.get('tool') else ''
  def picture(a,url,eager):
   return f'<img src="{e(sized(url,SIZES[primary_device(a)]))}" alt=""{dimensions(a,url)} crossorigin="anonymous" loading="{"eager" if eager else "lazy"}" decoding="async">'
  def clause(a):
@@ -64,7 +64,7 @@ def build():
   page=f'apps/{a["slug"]}.html'
   pictures=''.join(picture(a,url,eager) for url in shots(a)[:2])
   # The zero-height mark is the link target: a sticky panel itself has no fixed place to scroll to.
-  return f'''<span class="mark" id="{a['slug']}"></span><section class="panel app {a['platform']}" style="{app_colors(a)}" aria-labelledby="{a['slug']}-name"><div class="tx">{icon(a,eager=eager)}<h2 id="{a['slug']}-name"><a href="{page}">{e(a['name'])}</a></h2><p class="t">{e(a['tagline'])}</p><p class="d">{e(a['description'])}</p><p class="m"><span>{platform(a)}</span>{store(a)}{tool(a)}</p></div><a class="pics" href="{page}" aria-hidden="true" tabindex="-1">{pictures}</a></section>'''
+  return f'''<span class="mark" id="{a['slug']}"></span><section class="panel app {a['platform']}" style="{app_colors(a)}" aria-labelledby="{a['slug']}-name"><div class="tx">{icon(a,eager=eager)}<h2 id="{a['slug']}-name"><a href="{page}">{e(a['name'])}</a></h2><p class="t">{e(a['tagline'])}</p><p class="d">{e(a['description'])}</p><p class="m"><span>{platform(a)}</span>{store(a)}</p>{tool(a,'st')}</div><a class="pics" href="{page}" aria-hidden="true" tabindex="-1">{pictures}</a></section>'''
  def support_paths(a):
   links=a.get('support_links')
   if links is not None:return list(zip(('Support','Privacy policy'),links.values()))
@@ -105,7 +105,7 @@ def build():
   support_links=''.join(f'<a href="../{e(path)}">{label}</a>' for label,path in support_paths(a))
   support_nav=f'''<nav class="wrap support-links" aria-label="{a['name']} support">{support_links}</nav>''' if support_links else ''
   accuracy=accuracy_section() if a.get('accuracy') else ''
-  body=f'''<main id="main" class="detail"><section class="opening wrap {a['platform']}"><a class="back" href="../index.html#{a['slug']}">← All apps</a><div class="intro">{icon(a,'../',eager=True)}<h1>{a['name']}</h1><p class="t">{a['tagline']}</p><p class="d">{a['description']}</p><p class="m">{store_button}{tool(a,'../')}</p>{extra}</div><div class="lead" data-lead="{first}">{opening}</div></section>{gallery}{accuracy}<ul class="wrap features">{features}</ul>{support_nav}</main><dialog class="lightbox" aria-label="Screenshot viewer"><button class="close" aria-label="Close screenshot">×</button><button class="previous" aria-label="Previous screenshot">←</button><img alt=""><button class="next" aria-label="Next screenshot">→</button><p class="image-count" aria-live="polite"></p></dialog>'''
+  body=f'''<main id="main" class="detail"><section class="opening wrap {a['platform']}"><a class="back" href="../index.html#{a['slug']}">← All apps</a><div class="intro">{icon(a,'../',eager=True)}<h1>{a['name']}</h1><p class="t">{a['tagline']}</p><p class="d">{a['description']}</p><p class="m">{store_button}</p>{tool(a,'button outline','../')}{extra}</div><div class="lead" data-lead="{first}">{opening}</div></section>{gallery}{accuracy}<ul class="wrap features">{features}</ul>{support_nav}</main><dialog class="lightbox" aria-label="Screenshot viewer"><button class="close" aria-label="Close screenshot">×</button><button class="previous" aria-label="Previous screenshot">←</button><img alt=""><button class="next" aria-label="Next screenshot">→</button><p class="image-count" aria-live="polite"></p></dialog>'''
   (PUBLIC_DIR/'apps'/f'{a["slug"]}.html').write_text(shell(a['name'],a['description'],body,'../','<script src="../showroom.js" defer></script><script src="../glass.js" defer></script>'+('<link rel="stylesheet" href="../dozoo/accuracy.css"><script src="../dozoo/accuracy.js" defer></script>' if accuracy else ''),a))
 if __name__=='__main__':
  build()
