@@ -103,14 +103,14 @@
     "icon": "bananashell/images/icon-160.png",
     "screenshots": [
       {
-        "src": "bananashell/images/screenshot-1600.png",
+        "src": "bananashell/images/window-1600.png",
         "width": 1600,
-        "height": 956
+        "height": 960
       },
       {
-        "src": "bananashell/images/notch-1400.png",
+        "src": "bananashell/images/notch-terminal-1400.png",
         "width": 1400,
-        "height": 868
+        "height": 683
       }
     ],
     "download": "https://github.com/howon-kim/bananaShell/releases/latest",
