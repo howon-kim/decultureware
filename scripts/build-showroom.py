@@ -20,6 +20,11 @@ def sized(url, size):
 SIZES = {'mac': '1600x1000', 'iphone': '640x1388', 'ipad': '960x1280'}
 
 
+def accuracy_section():
+    """Dozoo's bus prediction dashboard. public/dozoo/accuracy.js fills it from Dozoo's server."""
+    return '''<section class="accuracy wrap" id="accuracy" aria-labelledby="accuracy-title"><h2 id="accuracy-title">How accurate are the arrival times?</h2><p class="lede">We compare each predicted arrival with the moment the bus really passed the stop.</p><p class="status" role="status">Loading records…</p><div class="board" hidden><dl class="figures"><div class="hero-figure"><dt>Within 2 minutes</dt><dd data-value="within"></dd></div><div><dt>Typical difference</dt><dd data-value="median"></dd></div><div><dt>Came over 3 minutes early</dt><dd data-value="early"></dd></div></dl><div class="charts"><figure><figcaption><h3>Early or late?</h3><p>Predictions by how many minutes off they were.</p><p class="key"><span class="near">Within 2 minutes</span><span>Further off</span></p></figcaption><div class="plot" data-chart="distribution"></div></figure><figure><figcaption><h3>Closer means more accurate?</h3><p>Average difference by how long before arrival we predicted.</p></figcaption><div class="plot" data-chart="leads"></div></figure></div><details><summary>View as tables</summary><div class="tables"></div></details><p class="note">Predictions come from Daegu’s public bus data. For each bus, we count the first prediction in each time range. Buses whose exact passing time we could not confirm are left out.</p></div><noscript><p>Turn on JavaScript to see the records.</p></noscript></section>'''
+
+
 def build():
  apps=load_apps()
  data=load_screenshots()
@@ -47,6 +52,9 @@ def build():
   if a.get('url'):return f'<a class="st" href="{e(a["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Get {a["name"]} on the App Store">App Store ↗</a>'
   if a.get('download'):return f'<a class="st" href="{e(a["download"])}" target="_blank" rel="noopener noreferrer" aria-label="Download {a["name"]} from GitHub">Download ↗</a>'
   return '<span class="st">Coming soon</span>'
+ def tool(a,base=''):
+  # A web page that goes with the app, such as BananaCal's theme maker.
+  return f'<a class="text-link" href="{base}{e(a["tool"]["path"])}">{e(a["tool"]["label"])} →</a>' if a.get('tool') else ''
  def picture(a,url,eager):
   return f'<img src="{e(sized(url,SIZES[primary_device(a)]))}" alt=""{dimensions(a,url)} crossorigin="anonymous" loading="{"eager" if eager else "lazy"}" decoding="async">'
  def clause(a):
@@ -56,10 +64,10 @@ def build():
   page=f'apps/{a["slug"]}.html'
   pictures=''.join(picture(a,url,eager) for url in shots(a)[:2])
   # The zero-height mark is the link target: a sticky panel itself has no fixed place to scroll to.
-  return f'''<span class="mark" id="{a['slug']}"></span><section class="panel app {a['platform']}" style="{app_colors(a)}" aria-labelledby="{a['slug']}-name"><div class="tx">{icon(a,eager=eager)}<h2 id="{a['slug']}-name"><a href="{page}">{e(a['name'])}</a></h2><p class="t">{e(a['tagline'])}</p><p class="d">{e(a['description'])}</p><p class="m"><span>{platform(a)}</span>{store(a)}</p></div><a class="pics" href="{page}" aria-hidden="true" tabindex="-1">{pictures}</a></section>'''
+  return f'''<span class="mark" id="{a['slug']}"></span><section class="panel app {a['platform']}" style="{app_colors(a)}" aria-labelledby="{a['slug']}-name"><div class="tx">{icon(a,eager=eager)}<h2 id="{a['slug']}-name"><a href="{page}">{e(a['name'])}</a></h2><p class="t">{e(a['tagline'])}</p><p class="d">{e(a['description'])}</p><p class="m"><span>{platform(a)}</span>{store(a)}{tool(a)}</p></div><a class="pics" href="{page}" aria-hidden="true" tabindex="-1">{pictures}</a></section>'''
  def support_paths(a):
   links=a.get('support_links')
-  if links:return list(zip(('Support','Privacy policy'),links.values()))
+  if links is not None:return list(zip(('Support','Privacy policy'),links.values()))
   return [(label,f"{a['slug']}/{name}.html") for label,name in (('Support','contact'),('Privacy policy','privacy'),('Terms','terms'))]
  by_slug={a['slug']:a for a in apps}
  bananas=[by_slug[slug] for slug in BANANA_ORDER if slug in by_slug]
@@ -67,7 +75,7 @@ def build():
  ordered=bananas+[a for a in apps if a not in bananas]
  def shortcut(a):return f'<a href="#{a["slug"]}" aria-label="{e(a["name"])}">{icon(a,eager=True)}<span class="tip" aria-hidden="true">{e(a["name"])}</span></a>'
  dock=''.join(map(shortcut,bananas))+'<span class="sep" aria-hidden="true"></span>'+''.join(shortcut(a) for a in ordered if a not in bananas)
- docs=''.join(f'<div><b>{e(a["name"])}</b>'+''.join(f'<a href="{e(path)}" aria-label="{e(a["name"])}: {label}">{label}</a>' for label,path in support_paths(a))+'</div>' for a in ordered)
+ docs=''.join(f'<div><b>{e(a["name"])}</b>'+''.join(f'<a href="{e(path)}" aria-label="{e(a["name"])}: {label}">{label}</a>' for label,path in support_paths(a))+'</div>' for a in ordered if support_paths(a))
  home_assets='<link rel="stylesheet" href="home.css"><script src="home.js" defer></script><script src="glass.js" defer></script>'
  body=f'''<main id="main"><div class="hero"><h1>{' '.join(map(clause,ordered))}</h1></div><div id="apps">{''.join(panel(a,i==0) for i,a in enumerate(ordered))}</div></main>'''
  footer=f'''<footer class="home-footer"><p class="closing">Small, focused tools, made with care.</p><div class="docs" id="support" tabindex="-1"><h2>Support and privacy by app</h2>{docs}</div><p class="legal"><span>© 2026 Design Culture Software</span>{elsewhere}</p></footer><nav class="dock" aria-label="App shortcuts"><div class="glass"></div>{dock}</nav>'''
@@ -95,8 +103,10 @@ def build():
   extra=f'<p class="install">Or install with Homebrew<code>{e(a["install"])}</code></p>' if a.get('install') else ''
   if a.get('source'):extra+=f'<p><a class="text-link" href="{e(a["source"])}" target="_blank" rel="noopener noreferrer">Free and open source on GitHub ↗</a></p>'
   support_links=''.join(f'<a href="../{e(path)}">{label}</a>' for label,path in support_paths(a))
-  body=f'''<main id="main" class="detail"><section class="opening wrap {a['platform']}"><a class="back" href="../index.html#{a['slug']}">← All apps</a><div class="intro">{icon(a,'../',eager=True)}<h1>{a['name']}</h1><p class="t">{a['tagline']}</p><p class="d">{a['description']}</p><p class="m">{store_button}</p>{extra}</div><div class="lead" data-lead="{first}">{opening}</div></section>{gallery}<ul class="wrap features">{features}</ul><nav class="wrap support-links" aria-label="{a['name']} support">{support_links}</nav></main><dialog class="lightbox" aria-label="Screenshot viewer"><button class="close" aria-label="Close screenshot">×</button><button class="previous" aria-label="Previous screenshot">←</button><img alt=""><button class="next" aria-label="Next screenshot">→</button><p class="image-count" aria-live="polite"></p></dialog>'''
-  (PUBLIC_DIR/'apps'/f'{a["slug"]}.html').write_text(shell(a['name'],a['description'],body,'../','<script src="../showroom.js" defer></script><script src="../glass.js" defer></script>',a))
+  support_nav=f'''<nav class="wrap support-links" aria-label="{a['name']} support">{support_links}</nav>''' if support_links else ''
+  accuracy=accuracy_section() if a.get('accuracy') else ''
+  body=f'''<main id="main" class="detail"><section class="opening wrap {a['platform']}"><a class="back" href="../index.html#{a['slug']}">← All apps</a><div class="intro">{icon(a,'../',eager=True)}<h1>{a['name']}</h1><p class="t">{a['tagline']}</p><p class="d">{a['description']}</p><p class="m">{store_button}{tool(a,'../')}</p>{extra}</div><div class="lead" data-lead="{first}">{opening}</div></section>{gallery}{accuracy}<ul class="wrap features">{features}</ul>{support_nav}</main><dialog class="lightbox" aria-label="Screenshot viewer"><button class="close" aria-label="Close screenshot">×</button><button class="previous" aria-label="Previous screenshot">←</button><img alt=""><button class="next" aria-label="Next screenshot">→</button><p class="image-count" aria-live="polite"></p></dialog>'''
+  (PUBLIC_DIR/'apps'/f'{a["slug"]}.html').write_text(shell(a['name'],a['description'],body,'../','<script src="../showroom.js" defer></script><script src="../glass.js" defer></script>'+('<link rel="stylesheet" href="../dozoo/accuracy.css"><script src="../dozoo/accuracy.js" defer></script>' if accuracy else ''),a))
 if __name__=='__main__':
  build()
  import runpy

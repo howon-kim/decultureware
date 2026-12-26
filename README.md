@@ -22,9 +22,13 @@ The generator writes the English homepage to `public/index.html`, its translatio
 
 ## Home page and app colors
 
-Each app in `content/apps.json` has a panel color (`color`), a text color on it (`ink`), their dark mode counterparts (`dark_color`, `dark_ink`), the words around its icon in the opening sentence (`phrase`), and `icon_zoom` when the icon image has a transparent margin. App pages and support pages use the same colors.
+Each app in `content/apps.json` has a panel color (`color`), a text color on it (`ink`), their dark mode counterparts (`dark_color`, `dark_ink`), the words around its icon in the opening sentence (`phrase`), `icon_zoom` when the icon image has a transparent margin, and `tool` for a web page that goes with the app, such as BananaCal's theme maker. App pages and support pages use the same colors.
 
 `public/home.js` runs the dock. `public/glass.js` draws the refracting glass of the dock and of the gallery arrows on app pages with WebGL 2, so it works in Safari, where `backdrop-filter` cannot take an SVG lens. Both fall back to a plain blur without WebGL 2.
+
+## Dozoo accuracy dashboard
+
+Dozoo's app page shows how far its bus predictions were from the real arrivals. `public/dozoo/accuracy.js` draws it from `https://dozoo-api.award-code-02.workers.dev/v1/accuracy`, which recalculates the numbers on the first visit of each day in Korean time, so the site needs no rebuild. The response holds totals only, without routes, stops or times, because those could reveal where someone rides. Dozoo's icon is a placeholder, and an app with empty `support_links` gets no support links.
 
 ## Languages and support
 

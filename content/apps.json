@@ -50,6 +50,10 @@
     "id": 6759227522,
     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8e/4f/33/8e4f33ce-34b3-33d7-e14b-fb6d0e1b6c20/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
     "url": "https://apps.apple.com/us/app/id6759227522",
+    "tool": {
+      "label": "Make a theme",
+      "path": "bananacal/theme-maker.html"
+    },
     "ink": "#2b2100",
     "dark_color": "#33290a",
     "dark_ink": "#ffe58a",
@@ -135,6 +139,10 @@
     ],
     "color": "#5a55e8",
     "icon": "lingobrowser/images/icon-160.png",
+    "url": "https://apps.apple.com/us/app/id6817198467",
+    "localized_urls": {
+      "ko": "https://apps.apple.com/kr/app/lingobrowser/id6817198467"
+    },
     "screenshots": [
       {
         "device": "iphone",
@@ -231,6 +239,44 @@
     "phrase": [
       "catch",
       "the train,"
+    ]
+  },
+  {
+    "slug": "dozoo",
+    "name": "Dozoo",
+    "platform": "mobile",
+    "category": "Transit",
+    "tagline": "Know when to leave for your bus.",
+    "description": "Dozoo tells you when to walk out the door, not just when the bus arrives. For city buses in Daegu, South Korea.",
+    "features": [
+      "See when to leave, counting your walk",
+      "Find direct buses to your destination",
+      "Follow your bus on the Lock Screen"
+    ],
+    "color": "#ffd23f",
+    "icon": "dozoo/images/icon-320.png",
+    "screenshots": [
+      {
+        "device": "iphone",
+        "src": "dozoo/images/en/iphone-01-upcoming.webp",
+        "width": 660,
+        "height": 1435
+      },
+      {
+        "device": "iphone",
+        "src": "dozoo/images/en/iphone-02-walking.webp",
+        "width": 660,
+        "height": 1435
+      }
+    ],
+    "support_links": {},
+    "accuracy": true,
+    "ink": "#1f1b14",
+    "dark_color": "#2b2515",
+    "dark_ink": "#ffd23f",
+    "phrase": [
+      "never miss",
+      "the bus,"
     ]
   },
   {

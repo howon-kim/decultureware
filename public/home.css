@@ -93,7 +93,7 @@ a.st:hover { opacity: .7; }
   .docs { grid-template-columns: minmax(0, 1fr); }
   .docs div { gap: 0 14px; } .docs a { font-size: 14px; }
   .legal span { flex-basis: 100%; }
-  .dock { --size: min(40px, calc((100vw - 43px) / 10 - 4px)); --pad: 7px; bottom: 10px; border-radius: 21px; }
+  .dock { --size: min(40px, calc((100vw - 43px) / 11 - 4px)); --pad: 7px; bottom: 10px; border-radius: 21px; }
   .dock a { width: calc(var(--size) + 4px); padding: 0 2px; }
   .dock a::after { bottom: -7px; }
   .sep { width: 9px; } .sep::after { left: 4px; }
