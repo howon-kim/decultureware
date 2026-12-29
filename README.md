@@ -28,7 +28,7 @@ Each app in `content/apps.json` has a panel color (`color`), a text color on it 
 
 ## Dozoo accuracy dashboard
 
-Dozoo's app page shows how far its bus predictions were from the real arrivals. `public/dozoo/accuracy.js` draws it from `https://dozoo-api.award-code-02.workers.dev/v1/accuracy`, which recalculates the numbers on the first visit of each day in Korean time, so the site needs no rebuild. The response holds totals only, without routes, stops or times, because those could reveal where someone rides. Dozoo's icon is a placeholder, and an app with empty `support_links` gets no support links.
+Dozoo's app page shows how far its bus predictions were from the real arrivals. `public/dozoo/accuracy.js` draws it from `https://dozoo-api.decultureware.com/v1/accuracy`, which recalculates the numbers on the first visit of each day in Korean time, so the site needs no rebuild. The response holds totals only, without routes, stops or times, because those could reveal where someone rides. Dozoo's icon is a placeholder, and an app with empty `support_links` gets no support links.
 
 ## Languages and support
 

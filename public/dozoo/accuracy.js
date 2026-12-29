@@ -27,7 +27,7 @@
       predictions: n => `予測${n}件`, none: '記録なし', head: ['ずれ', '予測数'], leadHead: ['予測した時点', '平均のずれ', '予測数'],
     },
   };
-  const source = 'https://dozoo-api.award-code-02.workers.dev/v1/accuracy';
+  const source = 'https://dozoo-api.decultureware.com/v1/accuracy';
   const root = document.getElementById('accuracy'), lang = document.documentElement.lang, t = TEXT[lang] ?? TEXT.en;
   const status = root.querySelector('.status');
   const make = (tag, text, className) => {
