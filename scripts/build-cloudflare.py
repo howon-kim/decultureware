@@ -64,7 +64,8 @@ def build():
     for name in PUBLIC_FILES:
         (OUTPUT / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(PUBLIC_DIR / name, OUTPUT / name)
-    for directory in ['apps', 'ko', 'ja', *(app['slug'] for app in load_apps())]:
+    # Chak is not in the app catalog yet, but its privacy policy must be public for App Store review.
+    for directory in ['apps', 'ko', 'ja', 'chak', *(app['slug'] for app in load_apps())]:
         for source in (PUBLIC_DIR / directory).rglob('*'):
             relative = source.relative_to(PUBLIC_DIR)
             if (not source.is_file() or source.is_symlink()
